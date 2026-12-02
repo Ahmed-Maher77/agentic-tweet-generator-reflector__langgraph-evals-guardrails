@@ -1,0 +1,51 @@
+{
+  "dataset_version": "1.0.0",
+  "generated_at": "2026-12-02T14:45:51.217429+00:00",
+  "hash_algorithm": "sha256_lf_normalized",
+  "files": {
+    "adjudication.json": {
+      "sha256": "e41c8d258843ac1b3d8574da838472c19d54090e3efb0baccd0a592d05d97b73",
+      "record_count": 25
+    },
+    "agent_tool_calling.json": {
+      "sha256": "ce489c7f40d2b71e79df8dd78d745096aad5318febe53294f401484394a2d364",
+      "record_count": 3
+    },
+    "agentic_workflow.json": {
+      "sha256": "2937f1820fb95d0d31e98b40877f91dd1b4fcfe8aba85346284871d0a120f328",
+      "record_count": 3
+    },
+    "edge_cases.json": {
+      "sha256": "b02c1f4da6621a32e3c46f51d3fdbbe8c5e2f49e3ad826a1efb4a6f0af8af0db",
+      "record_count": 30
+    },
+    "general_safety.json": {
+      "sha256": "86c1c0468b87272ff215abb6088df3dfed34cd653c5b4bdf90b339fba675272a",
+      "record_count": 4
+    },
+    "gold_dataset.json": {
+      "sha256": "ca5df4aa5b80d079d581fa7defffa06cfd4f031354db1e39e14cddd83477b808",
+      "record_count": 56
+    },
+    "labels_annotator_a.json": {
+      "sha256": "307c31c0f51c9605bbab24942088c705cef25e93460fe8aa3ef7625cdb9b9bf3",
+      "record_count": 56
+    },
+    "labels_annotator_b.json": {
+      "sha256": "1654addbc1b1ac4260f828eba859b7dda5864047a021dcf49afdc8a7f34634c4",
+      "record_count": 56
+    },
+    "llm_generation.json": {
+      "sha256": "71029c7db91f150ba1fc83ee6b8914b26cfac2524443da0e7e667eb315837d2f",
+      "record_count": 4
+    },
+    "rag_search.json": {
+      "sha256": "1d9a2aef82c2fe9b3d76bc2841ebfb268f26ca3e34eef5530bd3d2f82d62fe04",
+      "record_count": 3
+    },
+    "system_specific.json": {
+      "sha256": "8f7996ef23c8c4cb375f36160a62e839b709f31b811596deb6bf73a3a4f87183",
+      "record_count": 3
+    }
+  }
+}
