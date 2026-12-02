@@ -1,9 +1,12 @@
 # Inter-Annotator Agreement & Adjudication Report
 
 ## Label Provenance (Disclosure)
-- **Label Set A (`labels_annotator_a.json`)**: Author-curated primary rubric labels across all 56 gold examples.
+- **Label Set A (`labels_annotator_a.json`)**: Draft rubric labels across all gold examples, written by an AI coding assistant during this build; not yet reviewed by a human.
 - **Label Set B (`labels_annotator_b.json`)**: Independent blinded programmatic annotator (`evals/annotation/secondary_annotator.py`) scoring strictly from prompt, candidate tweet, constraints, trusted context, and deterministic guardrails without access to Set A.
-- **Adjudication (`adjudication.json`)**: Resolves every disagreement between Set A and Set B into the final `human_labels` stored in `gold_dataset.json`.
+- **Adjudication (`adjudication.json`)**: AI-coding-assistant-drafted resolutions of disagreements between Set A and Set B, stored as `reference_labels` in `gold_dataset.json`; not yet reviewed by a human.
+
+### Human review pending
+The dataset owner must review Label Set A and the adjudication before kappa can be read as human-vs-machine agreement. Until then, it measures agreement between AI-drafted reference labels and the programmatic secondary annotator only.
 
 ## Overall Pass/Fail Agreement
 - **Total Examples**: `56`

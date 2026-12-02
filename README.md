@@ -117,6 +117,8 @@ A production-grade, stateful AI system that generates high-quality, authentic X/
 
 ## 🔬 Multi-Framework AI Evaluation Suite
 
+The gold set's reference labels and adjudication were drafted by an AI coding assistant during this build and have not yet been reviewed by a human. The dataset owner must review both before its kappa can be read as human-vs-machine agreement; see the [labeling guide](docs/LABELING_GUIDE.md).
+
 The project includes an evaluation suite combining three complementary evaluation frameworks, executed offline for benchmarking and continuous regression testing:
 
 ```text

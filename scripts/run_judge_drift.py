@@ -1,4 +1,4 @@
-"""CLI script to compare LLM judge scores against human gold labels for judge drift (S22-P3)."""
+"""CLI script to compare LLM judge scores against gold reference labels for judge drift (S22-P3)."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def render_markdown(report: dict[str, Any], *, is_stub: bool) -> str:
 
     ba = report["binary_alignment"]
     lines.extend([
-        "# Judge Drift Check Report (Judge vs Human Gold Labels)",
+        "# Judge Drift Check Report (Judge vs Gold Reference Labels)",
         "",
         f"- **Examples Compared**: `{report['total_examples']}`",
         f"- **Drift Detected**: `{report['drift_detected']}`",
@@ -45,7 +45,7 @@ def render_markdown(report: dict[str, Any], *, is_stub: bool) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check LLM judge drift against human gold labels")
+    parser = argparse.ArgumentParser(description="Check LLM judge drift against gold reference labels")
     parser.add_argument("--dataset", type=Path, default=DATASETS_DIR / "gold_dataset.json")
     parser.add_argument("--output-dir", type=Path, default=REPORTS_DIR)
     parser.add_argument("--stub", action="store_true", help="Use deterministic offline stub judge")

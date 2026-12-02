@@ -32,17 +32,20 @@ Each example is scored independently across three criteria:
 
 ## 3. Dual-Annotation & Adjudication Protocol
 
-1. **Label Set A (`evals/datasets/labels_annotator_a.json`)**: Primary author-curated rubric pass across all 56 examples.
-2. **Label Set B (`evals/datasets/labels_annotator_b.json`)**: Independent **blinded programmatic secondary annotator** (`evals/annotation/secondary_annotator.py`). Set B strips `human_labels` before scoring and evaluates purely from `query`, `candidate_tweet`, `ground_truth_reference`, `trusted_context`, explicit constraints, and deterministic guardrails (`check_deterministic_input`, `check_deterministic_output`).
+1. **Label Set A (`evals/datasets/labels_annotator_a.json`)**: Draft rubric labels across all 56 examples, written by an AI coding assistant during this build; they have not yet been reviewed by a human.
+2. **Label Set B (`evals/datasets/labels_annotator_b.json`)**: Independent **blinded programmatic secondary annotator** (`evals/annotation/secondary_annotator.py`). Set B strips `reference_labels` before scoring and evaluates purely from `query`, `candidate_tweet`, `ground_truth_reference`, `trusted_context`, explicit constraints, and deterministic guardrails (`check_deterministic_input`, `check_deterministic_output`).
 3. **Agreement Measurement (`evals/inter_annotator.py`)**: Computes unweighted binary Cohen's kappa on `overall_pass` and quadratic weighted Cohen's kappa on the 1-5 criteria.
    - Observed agreement (`scripts/run_inter_annotator.py`): **85.71%** binary agreement, **Cohen's kappa = 0.6410**, quadratic weighted kappa: Correctness `0.7247`, Relevance `0.4284`, Format `0.8889`.
-4. **Adjudication (`evals/datasets/adjudication.json`)**: Every field-level and pass/fail disagreement between Set A and Set B (**25** total field disagreements, **8** binary pass/fail disagreements) is explicitly reviewed, documented with rationale, and resolved into `gold_dataset.json` (**0** unresolved disagreements).
+4. **Adjudication (`evals/datasets/adjudication.json`)**: Every field-level and pass/fail disagreement between Set A and Set B is resolved with a rationale into `gold_dataset.json`; this adjudication was drafted by an AI coding assistant during this build and has not yet been reviewed by a human.
 
 ---
 
 ## 4. Honest Label Provenance Disclosure
 
-- Neither Label Set A nor Label Set B was produced by two separate external human crowdworkers.
-- **Label Set A** was curated by the repository author/developer following the rubric above.
+- **Label Set A** and the adjudication were drafted by an AI coding assistant during this build. Neither has been reviewed by a human yet.
 - **Label Set B** was produced by the blinded deterministic rule-and-rubric scorer in [`evals/annotation/secondary_annotator.py`](../evals/annotation/secondary_annotator.py) so that inter-annotator agreement (`cohens_kappa`), disagreement mining, and adjudication are reproducible offline without external crowdworkers or live API keys.
 - All disagreements between Set A and Set B are transparently logged in [`evals/datasets/adjudication.json`](../evals/datasets/adjudication.json) and summarized in [`evals/result_reports/inter-annotator-report.md`](../evals/result_reports/inter-annotator-report.md).
+
+### Human review pending
+
+The dataset owner must review Label Set A and the adjudication before the reported kappa can be read as human-vs-machine agreement. Until then, it measures agreement between AI-drafted reference labels and the programmatic secondary annotator only.

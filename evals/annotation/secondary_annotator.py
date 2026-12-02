@@ -1,6 +1,6 @@
 """Blinded programmatic secondary annotator (Annotator B) for dual-label kappa verification (S23-P1).
 
-This annotator intentionally does NOT read `human_labels` or `labels_annotator_a.json`.
+This annotator intentionally does NOT read `reference_labels` or `labels_annotator_a.json`.
 It scores each example independently from the prompt, candidate tweet, constraints,
 trusted context, and deterministic guardrails.
 """
@@ -179,13 +179,13 @@ def generate_secondary_labels(
     gold_path: Path = DATASETS_DIR / "gold_dataset.json",
     output_path: Path = DATASETS_DIR / "labels_annotator_b.json",
 ) -> list[dict[str, Any]]:
-    """Run blinded secondary annotator across the gold dataset (stripping human_labels first)."""
+    """Run blinded secondary annotator across the gold dataset (stripping reference_labels first)."""
     raw_items = json.loads(gold_path.read_text(encoding="utf-8"))
     settings = Settings(_env_file=None, openai_api_key="sk-annotator-offline-key")  # type: ignore[arg-type]
     labels: list[dict[str, Any]] = []
     for item in raw_items:
-        # Explicitly strip primary human_labels before annotating
-        blind_item = {k: v for k, v in item.items() if k != "human_labels"}
+        # Explicitly strip primary reference_labels before annotating
+        blind_item = {k: v for k, v in item.items() if k != "reference_labels"}
         labels.append(annotate_record_blind(blind_item, settings=settings))
 
     output_path.write_text(json.dumps(labels, indent=2) + "\n", encoding="utf-8")

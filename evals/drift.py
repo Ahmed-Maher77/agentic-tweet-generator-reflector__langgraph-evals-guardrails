@@ -98,8 +98,6 @@ def _tokenize(text: str) -> list[str]:
 def extract_query_features(
     queries: list[str],
     baseline_doc_freq: dict[str, int] | None = None,
-    *,
-    is_baseline: bool = False,
 ) -> dict[str, list[float]]:
     """Extract numeric query feature distributions for drift checks."""
     doc_freq = baseline_doc_freq or {}
@@ -115,11 +113,9 @@ def extract_query_features(
         signals = len(re.findall(r"(#\w+|under\s+\d+|without|must\s+include|\d+)", q.lower()))
         constraint_signals.append(float(signals))
         if doc_freq and tokens:
-            if is_baseline:
-                # Leave-one-out: token is OOV wrt remaining baseline queries if doc_freq <= 1
-                oov = sum(1 for t in tokens if doc_freq.get(t, 0) <= 1) / len(tokens)
-            else:
-                oov = sum(1 for t in tokens if doc_freq.get(t, 0) == 0) / len(tokens)
+            # Apply the same baseline-vocabulary definition to baseline and incoming
+            # samples. Leave-one-out scoring made the baseline's OOV rate incomparable.
+            oov = sum(1 for t in tokens if doc_freq.get(t, 0) == 0) / len(tokens)
             oov_rates.append(float(oov))
         else:
             oov_rates.append(0.0)
@@ -145,8 +141,8 @@ def detect_query_drift(
         for tok in set(_tokenize(q)):
             doc_freq[tok] = doc_freq.get(tok, 0) + 1
 
-    base_feats = extract_query_features(baseline_queries, baseline_doc_freq=doc_freq, is_baseline=True)
-    inc_feats = extract_query_features(incoming_queries, baseline_doc_freq=doc_freq, is_baseline=False)
+    base_feats = extract_query_features(baseline_queries, baseline_doc_freq=doc_freq)
+    inc_feats = extract_query_features(incoming_queries, baseline_doc_freq=doc_freq)
 
     features_report: dict[str, dict[str, Any]] = {}
     drifted_features: list[str] = []

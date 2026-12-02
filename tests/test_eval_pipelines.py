@@ -78,7 +78,7 @@ class TestParallelBatchEval:
 
 
 class TestJudgeDrift:
-    """Verify judge drift comparison against human labels."""
+    """Verify judge drift comparison against gold reference labels."""
 
     def test_judge_drift_flags_biased_judge_and_passes_calibrated_judge(self) -> None:
         gold = json.loads((DATASETS_DIR / "gold_dataset.json").read_text(encoding="utf-8"))
@@ -125,3 +125,10 @@ class TestSyntheticDataAndQueryDrift:
         drift_res = detect_query_drift(baseline_queries, shifted)
         assert drift_res["drift_detected"] is True
         assert "char_length" in drift_res["drifted_features"]
+
+        import random
+
+        rng = random.Random(23)
+        control = [rng.choice(baseline_queries) for _ in range(len(baseline_queries))]
+        control_report = detect_query_drift(baseline_queries, control)
+        assert control_report["drift_detected"] is False

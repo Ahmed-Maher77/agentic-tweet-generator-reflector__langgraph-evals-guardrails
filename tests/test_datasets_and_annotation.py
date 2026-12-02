@@ -35,7 +35,7 @@ class TestGoldDatasetAndDualLabels:
         gold = json.loads((DATASETS_DIR / "gold_dataset.json").read_text(encoding="utf-8"))
         assert len(gold) >= 50
         for item in gold:
-            labels = item["human_labels"]
+            labels = item["reference_labels"]
             assert 1 <= labels["correctness"] <= 5
             assert 1 <= labels["relevance"] <= 5
             assert 1 <= labels["format"] <= 5
@@ -59,7 +59,7 @@ class TestGoldDatasetAndDualLabels:
 
         # Verify adjudicated decisions match gold_dataset.json
         gold_by_id = {
-            item["id"]: item["human_labels"]
+            item["id"]: item["reference_labels"]
             for item in json.loads((DATASETS_DIR / "gold_dataset.json").read_text(encoding="utf-8"))
         }
         adj_records = json.loads((DATASETS_DIR / "adjudication.json").read_text(encoding="utf-8"))

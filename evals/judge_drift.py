@@ -1,4 +1,4 @@
-"""Judge-drift analysis comparing automated judge scores against human gold labels (S22-P3)."""
+"""Judge-drift analysis comparing automated judge scores against gold reference labels (S22-P3)."""
 
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def evaluate_judge_drift(
     max_abs_bias: float = 0.15,
     min_kappa: float = 0.40,
 ) -> dict[str, Any]:
-    """Compare judge scores (0..1) with normalized human labels (score/5.0) across gold examples."""
+    """Compare judge scores (0..1) with normalized reference labels (score/5.0) across gold examples."""
     if not examples:
         raise ValueError("Cannot compute judge drift on empty examples.")
 
@@ -66,7 +66,7 @@ def evaluate_judge_drift(
     worst_outliers: list[dict[str, Any]] = []
 
     for ex in examples:
-        hl = ex["human_labels"]
+        hl = ex["reference_labels"]
         scored = judge.score_example(ex, str(ex.get("candidate_tweet", "")))
 
         human_pass.append(bool(hl["overall_pass"]))

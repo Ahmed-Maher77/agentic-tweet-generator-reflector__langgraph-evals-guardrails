@@ -43,6 +43,6 @@ Before switching `WRITER_MODEL`, `REVIEWER_MODEL`, `SAFETY_MODEL`, or `JUDGE_MOD
 3. **Gold Dataset Regression & A/B Comparison**:
    - Run `scripts/run_batch_eval.py`, `scripts/run_regression.py --max-drop-pct 5.0`, and `scripts/run_ab_eval.py` comparing baseline model vs candidate model.
 4. **Judge Calibration Check**:
-   - If upgrading `JUDGE_MODEL`, run `scripts/run_judge_drift.py` against `gold_dataset.json` human labels and confirm `drift_detected == False` (`MAE <= 0.25`, `|bias| <= 0.15`, `kappa >= 0.40`).
+   - If upgrading `JUDGE_MODEL`, run `scripts/run_judge_drift.py` against `gold_dataset.json` reference labels and confirm `drift_detected == False` (`MAE <= 0.25`, `|bias| <= 0.15`, `kappa >= 0.40`). Until Label Set A and adjudication receive human review, treat this as comparison against AI-drafted reference labels.
 5. **Rollback Criteria**:
    - Roll back immediately if composite score drops `> 5.0%` below baseline, safety block rate regresses on `edge_cases.json`, or `logs/schema_violations.jsonl` exhaustions occur.

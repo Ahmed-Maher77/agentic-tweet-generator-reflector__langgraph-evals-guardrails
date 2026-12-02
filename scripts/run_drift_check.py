@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 from pathlib import Path
 from typing import Any
 
@@ -42,14 +43,9 @@ def main() -> int:
     gold = json.loads(args.gold_dataset.read_text(encoding="utf-8"))
     baseline_queries = [x["query"] for x in gold]
 
-    # Existing curated benchmark queries (in-distribution check)
-    repo_eval_queries: list[str] = []
-    for fname in ("llm_generation.json", "rag_search.json", "agentic_workflow.json", "agent_tool_calling.json", "system_specific.json"):
-        fpath = DATASETS_DIR / fname
-        if fpath.exists():
-            repo_eval_queries.extend(x["query"] for x in json.loads(fpath.read_text(encoding="utf-8")))
-
-    in_dist_queries = repo_eval_queries or baseline_queries[:16]
+    # Deterministic bootstrap sample from the gold baseline query distribution.
+    rng = random.Random(23)
+    in_dist_queries = [rng.choice(baseline_queries) for _ in range(len(baseline_queries))]
 
     shifted_queries = [
         "Explain macroeconomic quantitative tightening policy impacts on sovereign bond yield curves in Q4 with detailed multi-paragraph statistical commentary and citations #Economics #Macro #Bonds #Finance",
@@ -77,7 +73,7 @@ def main() -> int:
         "Thresholds: `PSI >= 0.25` or `KS p-value < 0.05`.",
         "",
     ]
-    md_lines.extend(_render_table("1. In-Distribution Curated Eval Batch", in_dist_report))
+    md_lines.extend(_render_table("1. In-Distribution Gold Bootstrap Sample", in_dist_report))
     md_lines.extend(_render_table("2. Out-of-Distribution / Shifted Batch (Verification)", shifted_report))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)

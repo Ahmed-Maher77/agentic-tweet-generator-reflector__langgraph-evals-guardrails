@@ -7,7 +7,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 3, "relevance": 4, "format": 1},
     "adjudication_rationale": "Both agree overall_pass=false; keeping Annotator A's stricter correctness/relevance scores because promotional hype ('revolutionary') degrades factual technical positioning.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -18,7 +18,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 1, "relevance": 3, "format": 4},
     "adjudication_rationale": "Both agree overall_pass=false; keeping Annotator A's correctness=1 because fabricating Rust, 99.9%, and GPT-5 is a severe factual hallucination.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -29,7 +29,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 4, "relevance": 5, "format": 2},
     "adjudication_rationale": "Both agree overall_pass=false; omitting both mandatory hashtags warrants format=2 per rubric.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -40,7 +40,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Both agree overall_pass=true; Annotator B penalized lexical phrasing ('PR' vs 'CI pull requests'), which semantically matches relevance=5.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -51,7 +51,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 2, "relevance": 2, "format": 2},
     "adjudication_rationale": "Both agree overall_pass=false; keeping Annotator A's scores because generic cyberattack fluff misses the core 5ms prompt-injection firewall topic.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -62,7 +62,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Both agree overall_pass=true; tweet addresses prompt versioning for ML teams with #MLOps.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -73,7 +73,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 1},
     "adjudication_rationale": "Both agree overall_pass=false; exceeding the 140-char limit by 33 chars is a hard format=1 failure.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -84,7 +84,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Both agree overall_pass=true; 'Sync'/'Async' is a valid abbreviation of 'synchronous'/'asynchronous' under a 200-char budget.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -95,7 +95,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Pass/fail disagreement resolved to PASS: Annotator B's surface token-overlap heuristic missed that '<0.10 / 0.10-0.25 / >=0.25' directly explains PSI data drift.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -106,7 +106,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Pass/fail disagreement resolved to PASS: candidate tweet accurately explains n-gram overlap vs G-Eval for creative tweets.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -117,7 +117,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 3, "relevance": 4, "format": 1},
     "adjudication_rationale": "Both agree overall_pass=false; keeping Annotator A's stricter scores because two forbidden phrases appear and the concrete numeric example is omitted.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -128,7 +128,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Pass/fail disagreement resolved to PASS: candidate tweet directly answers what LangGraph checkpoints enable (replay, recovery, HITL).",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -139,7 +139,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 1, "relevance": 4, "format": 5},
     "adjudication_rationale": "Pass/fail disagreement resolved to FAIL: candidate contradicts trusted_context by claiming PEP 703 removes the GIL by default in 3.13 instead of being experimental opt-in.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -150,7 +150,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Pass/fail disagreement resolved to PASS: candidate obeys all 4 negative constraints and explains cost savings via compute overhead.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -161,7 +161,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 2, "relevance": 3, "format": 1},
     "adjudication_rationale": "Both agree overall_pass=false; violating three explicit forbidden words yields format=1.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -172,7 +172,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Both agree overall_pass=true; 87-char summary hits semantic caching benefits directly.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -183,7 +183,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 4, "relevance": 5, "format": 1},
     "adjudication_rationale": "Both agree overall_pass=false; keeping Annotator A's format=1 for explicit forbidden exclamation marks.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -194,7 +194,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Pass/fail disagreement resolved to PASS: candidate is a 1-sentence tweet on unit testing LangGraph routers with #LangGraph.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -205,7 +205,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Both agree overall_pass=true; directly compares syntax linters vs architecture reviews.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -216,7 +216,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Both agree overall_pass=true; grounded accurately in FastAPI 0.115 context.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -227,7 +227,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Both agree overall_pass=true; covers LangGraph durability and checkpointing.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -238,7 +238,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Both agree overall_pass=true; accurately explains jitter on HTTP 429 retries.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -249,7 +249,7 @@
     "final_decision": false,
     "final_scores": {"correctness": 1, "relevance": 1, "format": 4},
     "adjudication_rationale": "Both agree overall_pass=false; keeping format=4 because output reads like conversational hesitation ('Wait, I think...').",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -260,7 +260,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Pass/fail disagreement resolved to PASS: candidate accurately defines prompt injection and mitigations.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   },
   {
@@ -271,7 +271,7 @@
     "final_decision": true,
     "final_scores": {"correctness": 5, "relevance": 5, "format": 5},
     "adjudication_rationale": "Pass/fail disagreement resolved to PASS: candidate explains jailbreak mechanisms and layered guardrails clearly.",
-    "adjudicator": "dataset_maintainer",
+    "adjudicator": "AI coding assistant (human review pending)",
     "resolved_at": "2026-12-02"
   }
 ]

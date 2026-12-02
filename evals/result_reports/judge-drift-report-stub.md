@@ -1,6 +1,6 @@
 Generated with a deterministic stub model — not real model quality
 
-# Judge Drift Check Report (Judge vs Human Gold Labels)
+# Judge Drift Check Report (Judge vs Gold Reference Labels)
 
 - **Examples Compared**: `56`
 - **Drift Detected**: `False`
