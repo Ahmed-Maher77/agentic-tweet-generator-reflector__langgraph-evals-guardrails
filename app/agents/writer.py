@@ -7,12 +7,14 @@ Responsible for:
 4. Capped multi-turn tool calling loop with final cutoff notice.
 """
 
+import uuid
 from typing import Any
 
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import HumanMessage, ToolMessage
 from langchain_core.tools import tool
 
+from app.audit import record_agent_action
 from app.config import Settings, get_settings
 from app.guardrails.tools import (
     sanitize_search_results,
@@ -90,6 +92,7 @@ def run_writer_agent(
     llm: BaseChatModel | None = None,
     session_context: list[str] | None = None,
     system_prompt_override: str | None = None,
+    session_id: str | None = None,
 ) -> tuple[str, bool]:
     """Execute the Tweet Writer Agent with iterative tool calling.
 
@@ -110,6 +113,7 @@ def run_writer_agent(
         Tuple of (generated tweet text, boolean indicating if search was utilized).
     """
     cfg = settings or get_settings()
+    active_session_id = session_id or str(uuid.uuid4())
     model = llm or get_chat_model(
         model_name=cfg.writer_model,
         temperature=cfg.writer_temperature,
@@ -236,9 +240,29 @@ def run_writer_agent(
                     sanitized_results = sanitize_search_results(results)
                     observation = format_search_results_for_prompt(sanitized_results, engine)
                     search_used = True
+                    record_agent_action(
+                        session_id=active_session_id,
+                        action_type="tool_call",
+                        tool=call_name,
+                        inputs={"query": validated_input.query, "iteration": iteration},
+                        output={"engine": engine, "results_count": len(sanitized_results), "observation": observation},
+                        status="success",
+                        metadata={"attempt": attempt, "call_id": call_id},
+                        settings=cfg,
+                    )
                 except Exception as exc:
                     logger.warning("tool_action_guardrail_caught_error", error=str(exc))
                     observation = f"Search tool unavailable: {exc}. Proceed with internal knowledge."
+                    record_agent_action(
+                        session_id=active_session_id,
+                        action_type="tool_call",
+                        tool=call_name,
+                        inputs={"args": call_args, "iteration": iteration},
+                        output={"error": str(exc)},
+                        status="blocked_or_error",
+                        metadata={"attempt": attempt, "call_id": call_id},
+                        settings=cfg,
+                    )
 
                 conversation_history.append(
                     ToolMessage(
@@ -251,6 +275,22 @@ def run_writer_agent(
             break
 
     cleaned = clean_tweet_output(raw_output)
+
+    record_agent_action(
+        session_id=active_session_id,
+        action_type="generation",
+        tool="writer_agent",
+        inputs={
+            "user_query": user_query,
+            "attempt": attempt,
+            "max_attempts": max_attempts,
+            "search_enabled": is_search_active,
+        },
+        output={"tweet": cleaned, "tweet_length": len(cleaned), "search_used": search_used},
+        status="success",
+        metadata={"is_revision": is_revision},
+        settings=cfg,
+    )
 
     logger.info(
         "writer_agent_completed",

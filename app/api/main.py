@@ -1,5 +1,6 @@
 """FastAPI application for AI Tweet Generator & Reflection Reviewer."""
 
+import uuid
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import Any
@@ -7,6 +8,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.audit import record_agent_action
 from app.config import get_settings
 from app.graph.state import TweetState
 from app.graph.workflow import create_tweet_graph
@@ -73,6 +75,7 @@ async def generate_tweet_endpoint(
 ) -> TweetGenerationResponse:
     global _compiled_graph
     settings = get_settings()
+    session_id = request.session_id or str(uuid.uuid4())
 
     max_att = (
         request.max_attempts
@@ -93,7 +96,16 @@ async def generate_tweet_endpoint(
     # 1. Run input security and injection guardrails first
     input_check = validate_input(request.query, settings=settings)
     if not input_check.passed:
-        logger.warning("api_input_guardrail_rejected", reason=input_check.reason)
+        logger.warning("api_input_guardrail_rejected", reason=input_check.reason, session_id=session_id)
+        record_agent_action(
+            session_id=session_id,
+            action_type="guardrail",
+            tool="api_input_guardrails",
+            inputs={"query": request.query},
+            output={"passed": False, "reason": input_check.reason},
+            status="blocked",
+            settings=settings,
+        )
         return TweetGenerationResponse(
             status="INPUT_BLOCKED",
             tweet="",
@@ -111,11 +123,25 @@ async def generate_tweet_endpoint(
             request.query,
             settings=settings,
         )
+        record_agent_action(
+            session_id=session_id,
+            action_type="escalation",
+            tool="clarification_analyzer",
+            inputs={"query": request.query},
+            output={
+                "needs_clarification": clarification_result.needs_clarification,
+                "confidence": clarification_result.confidence,
+                "questions_count": len(clarification_result.questions),
+            },
+            status="needs_clarification" if clarification_result.needs_clarification else "proceed",
+            settings=settings,
+        )
         if clarification_result.needs_clarification and len(clarification_result.questions) > 0:
             logger.info(
                 "prompt_clarification_requested",
                 questions_count=len(clarification_result.questions),
                 reason=clarification_result.reason,
+                session_id=session_id,
             )
             return TweetGenerationResponse(
                 status="NEEDS_CLARIFICATION",
@@ -140,6 +166,7 @@ async def generate_tweet_endpoint(
 
     logger.info(
         "api_generation_request_received",
+        session_id=session_id,
         query_length=len(effective_query),
         max_attempts=max_att,
         reflection_enabled=refl_enabled,
@@ -149,6 +176,7 @@ async def generate_tweet_endpoint(
     graph = _compiled_graph or create_tweet_graph(settings=settings)
 
     initial_state: TweetState = {
+        "session_id": session_id,
         "user_query": effective_query,
         "max_attempts": max_att,
         "reflection_enabled": refl_enabled,

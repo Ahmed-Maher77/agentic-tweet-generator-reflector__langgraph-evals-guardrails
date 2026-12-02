@@ -18,6 +18,10 @@ class ClarificationItem(BaseModel):
 class TweetGenerationRequest(BaseModel):
     """Input payload for tweet generation requests."""
 
+    session_id: str | None = Field(
+        default=None,
+        description="Optional client session ID for multi-turn tracing and audit correlation.",
+    )
     query: str = Field(
         ...,
         min_length=1,
