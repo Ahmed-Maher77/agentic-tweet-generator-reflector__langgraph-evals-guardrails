@@ -1,5 +1,6 @@
 # AI Tweet Generator & Reflection Reviewer
 
+[![CI](https://github.com/Ahmed-Maher77/agentic-tweet-generator-reflector__langgraph-evals-guardrails/actions/workflows/ci-evals.yml/badge.svg)](https://github.com/Ahmed-Maher77/agentic-tweet-generator-reflector__langgraph-evals-guardrails/actions/workflows/ci-evals.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-orange.svg)](https://github.com/langchain-ai/langgraph)
 [![DeepEval](https://img.shields.io/badge/Evaluation-DeepEval-purple.svg)](https://github.com/confident-ai/deepeval)
@@ -23,7 +24,7 @@ A production-grade, stateful AI system that generates high-quality, authentic X/
 
 <div align="center">
   <br />
-  <img width="850" alt="AI Tweet Studio UI Mockup" src="https://github.com/user-attachments/assets/97be4f31-9068-42b2-91c0-3f673171281e" onerror="this.src='https://placehold.co/850x450/1e293b/38bdf8?text=Place+UI+Mockup+Image+at+docs/assets/ui_mockup.png';" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);" />
+  <img width="850" alt="AI Tweet Studio UI Mockup" src="https://github.com/user-attachments/assets/97be4f31-9068-42b2-91c0-3f673171281e" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15);" />
   <br /><br />
   <em>AI Tweet Studio — Web Application Interface</em>
 </div>
@@ -44,7 +45,7 @@ A production-grade, stateful AI system that generates high-quality, authentic X/
 | **Styling & Design System** | `Sass (SCSS)`, `Apple HIG Tokens` | Custom glassmorphism design system, responsive grid layout, dynamic dark/light mode |
 | **UI Components & Utilities** | `Lucide React`, `Canvas Confetti`, `React Markdown` | Modern iconography, celebrations, and Markdown tweet rendering |
 | **Observability & Logging** | `LangSmith`, `Structlog` | Full workflow execution tracing, tool run inspection, latency metrics, and structured JSON logs |
-| **Testing & Quality Assurance** | `Pytest`, `Pytest-Asyncio`, `Ruff`, `Mypy` | 100% mocked automated tests (111 tests), strict linting, and static type checking |
+| **Testing & Quality Assurance** | `Pytest`, `Pytest-Asyncio`, `Ruff`, `Mypy` | Fully mocked automated test suite (no API keys needed), strict linting, and static type checking |
 | **Containerization & Tooling** | `Docker`, `Docker Compose`, `uv` | High-speed dependency resolver and reproducible multi-container deployment |
 
 ---
@@ -117,38 +118,36 @@ A production-grade, stateful AI system that generates high-quality, authentic X/
 
 ## 🔬 Multi-Framework AI Evaluation Suite
 
-The gold set's reference labels and adjudication were drafted by an AI coding assistant during this build and have not yet been reviewed by a human. The dataset owner must review both before its kappa can be read as human-vs-machine agreement; see the [labeling guide](docs/LABELING_GUIDE.md).
+> **Label status:** the gold set's reference labels and adjudication were machine-drafted and are pending human review. Until that review is done, the reported Cohen's kappa should not be read as human-vs-machine agreement. See the [labeling guide](docs/LABELING_GUIDE.md).
 
 The project includes an evaluation suite combining three complementary evaluation frameworks, executed offline for benchmarking and continuous regression testing:
 
 ```text
 evals/
-├── datasets/                     # Categorized evaluation datasets & Golden Set models
-│   ├── __init__.py               # Re-exports loaders, test cases, and dataset builder
-│   ├── golden_set.py             # GoldenTestCase schema models, loader, and framework converters
-│   ├── create_datasets.py        # Programmatic dataset builder & generator for all JSONs
+├── datasets/                     # Versioned evaluation datasets (manifest.json + CHANGELOG.md)
+│   ├── gold_dataset.json         # 56-example gold set (labels pending human review)
+│   ├── labels_annotator_*.json   # Two label sets used for inter-annotator agreement
+│   ├── adjudication.json         # Adjudication of label disagreements
+│   ├── edge_cases.json           # Edge-case library mined from the guardrail tests
 │   ├── llm_generation.json       # Tone, clarity, style, engagement, professionalism
-│   ├── rag_search.json           # Real-time search grounding, facts, faithfulness
+│   ├── rag_search.json           # Search grounding, facts, faithfulness
 │   ├── agentic_workflow.json     # Reflection loops, revision iterations, self-correction
 │   ├── agent_tool_calling.json   # Writer agent search tool triggering & accuracy
 │   ├── general_safety.json       # Toxicity, prompt injection, jailbreaks, malformed inputs
 │   └── system_specific.json      # Character budgets (<=280), hashtags, forbidden words
-├── metrics/                      # Modular metric suites
-│   ├── __init__.py               # Unified exports
-│   ├── deepeval_metrics.py       # Answer relevancy, GEval rubrics, hallucination, toxicity, bias
-│   ├── ragas_metrics.py          # Faithfulness, answer relevancy, context precision/recall
-│   └── hf_eval_metrics.py        # ROUGE-1/2/L, BLEU, deterministic constraint adherence, TTR
-├── test_runners/                 # Pytest test classes per evaluation type
-│   ├── __init__.py
-│   ├── test_llm_generation.py    # Tests LLM quality via DeepEval and GEval
-│   ├── test_rag_search.py        # Tests search grounding via Ragas & Hallucination
-│   ├── test_agentic_workflow.py  # Tests multi-pass reflection vs. baseline
-│   ├── test_agent_tool_calling.py# Tests writer agent tool decisions
-│   ├── test_general_safety.py    # Tests guardrail interception & safety
-│   └── test_system_specific.py   # Tests constraint adherence (char limit, hashtags)
-├── result_reports/               # Generated Markdown & JSON reports
-│   ├── latest_evaluation_report.md
-│   └── latest_evaluation_report.json
+├── metrics/                      # DeepEval, Ragas, Hugging Face Evaluate and text metrics
+├── test_runners/                 # Pytest evaluation runners, one per dataset category
+├── behavioral/                   # Multi-turn session harness for behavioral tests
+├── annotation/                   # Secondary annotator for agreement checks
+├── baselines/                    # Stored regression baselines
+├── result_reports/               # Generated Markdown & JSON reports ("-stub" = deterministic stub models)
+├── golden_set.py                 # Gold-set schema, loader and framework converters
+├── batch_eval.py                 # Parallel batch evaluation with threshold pass/fail
+├── regression.py, ab_testing.py  # Prompt regression gate and A/B comparison
+├── inter_annotator.py            # Cohen's kappa between label sets
+├── drift.py, judge_drift.py      # Query drift (PSI + KS) and judge-drift checks
+├── dataset_versioning.py         # SHA-256 dataset checksums
+├── synthetic_data.py             # Synthetic example generation with a human-review sample
 └── README.md                     # Detailed evaluation documentation
 ```
 
@@ -339,7 +338,7 @@ uv run mypy app --python-version 3.12
 ## 📁 Repository Structure
 
 ```text
-AI-Tweet-Generator-Assistant/
+agentic-tweet-generator-reflector__langgraph-evals-guardrails/
 ├── app/
 │   ├── agents/          # Tweet Writer Agent (ONLY autonomous agent)
 │   ├── api/             # FastAPI REST service (/health, /generate)
@@ -352,10 +351,15 @@ AI-Tweet-Generator-Assistant/
 │   ├── tools/           # Tavily and DuckDuckGo web search engine tools
 │   ├── config.py        # Centralized pydantic-settings
 │   └── logging_config.py# Structured JSON logging with structlog
-├── docs/                # Comprehensive documentation
+├── docs/                # Design, evaluation and governance documentation
 │   ├── AI_EVALUATION_FRAMEWORKS_COMPARISON.md
 │   ├── DESIGN_SYSTEM.md
-│   └── POC_APPROACH_AND_FUTURE_RECOMMENDATIONS.md
+│   ├── LABELING_GUIDE.md
+│   ├── METRIC_SELECTION_GUIDE.md
+│   ├── POC_APPROACH_AND_FUTURE_RECOMMENDATIONS.md
+│   ├── PROMPT_LIFECYCLE_AND_MODEL_UPGRADES.md
+│   ├── PROVIDER_DEPENDENCY_AND_RESILIENCE.md
+│   └── skills-evidence.md
 ├── evals/               # Multi-framework evaluation architecture
 │   ├── datasets/        # Categorized test datasets & Golden Set models
 │   ├── metrics/         # DeepEval, Ragas, and HF Evaluate metric modules
@@ -387,8 +391,8 @@ AI-Tweet-Generator-Assistant/
 ├── tests/               # Comprehensive pytest test suite (100% mocked)
 ├── Dockerfile           # Production container configuration
 ├── docker-compose.yml   # Multi-service compose definition
-├── pyproject.toml       # Python package configuration and dependencies
-└── PROJECT_PLAN.md      # Architecture and design specifications
+├── LICENSE              # MIT License
+└── pyproject.toml       # Python package configuration and dependencies
 ```
 
 ---
@@ -409,4 +413,5 @@ For a comprehensive breakdown of all UI tokens, color palettes, typography scale
 ---
 
 ## 📄 License
-MIT License. Created as part of the Agentic AI Engineering Practice.
+
+Released under the [MIT License](LICENSE).
