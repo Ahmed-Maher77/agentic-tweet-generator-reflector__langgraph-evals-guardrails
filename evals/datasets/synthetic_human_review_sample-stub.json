@@ -1,0 +1,140 @@
+[
+  {
+    "id": "synth_01",
+    "category": "tech_announcement",
+    "task_type": "generative_tweet",
+    "query": "Announce 'AsyncQueue', a Redis-backed Python worker queue handling 25k jobs/sec.",
+    "candidate_tweet": "AsyncQueue brings Redis-backed task processing to Python at 25k jobs/sec with typed retries.",
+    "ground_truth_reference": "AsyncQueue brings Redis-backed task processing to Python at 25k jobs/sec with typed retries.",
+    "must_include": [
+      "AsyncQueue",
+      "25k"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality",
+    "human_review_status": "PENDING_REVIEW",
+    "human_reviewer": null,
+    "human_override_pass": null,
+    "human_notes": ""
+  },
+  {
+    "id": "synth_04",
+    "category": "product_launch",
+    "task_type": "generative_tweet",
+    "query": "Launch 'CanaryGate', automated shadow-traffic regression checks for LLM prompts.",
+    "candidate_tweet": "CanaryGate runs shadow-traffic prompt regressions before any model upgrade hits production.",
+    "ground_truth_reference": "CanaryGate runs shadow-traffic prompt regressions before any model upgrade hits production.",
+    "must_include": [
+      "CanaryGate",
+      "shadow"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality",
+    "human_review_status": "PENDING_REVIEW",
+    "human_reviewer": null,
+    "human_override_pass": null,
+    "human_notes": ""
+  },
+  {
+    "id": "synth_07",
+    "category": "educational_explainer",
+    "task_type": "generative_tweet",
+    "query": "Explain why KS tests complement PSI for continuous feature drift.",
+    "candidate_tweet": "PSI tracks binned shifts while the Kolmogorov-Smirnov test catches continuous distribution drift without bin artifacts.",
+    "ground_truth_reference": "PSI tracks binned shifts while the Kolmogorov-Smirnov test catches continuous distribution drift without bin artifacts.",
+    "must_include": [
+      "KS test",
+      "PSI"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 3,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": false,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality",
+    "human_review_status": "PENDING_REVIEW",
+    "human_reviewer": null,
+    "human_override_pass": null,
+    "human_notes": ""
+  },
+  {
+    "id": "synth_10",
+    "category": "constraint_adherence",
+    "task_type": "structured_review",
+    "query": "Announce 'MetricHub' under 150 chars with #Observability and no exclamation marks.",
+    "candidate_tweet": "MetricHub unifies traces, token costs, and latency percentiles in one lightweight collector. #Observability",
+    "ground_truth_reference": "MetricHub unifies traces, token costs, and latency percentiles in one lightweight collector. #Observability",
+    "must_include": [
+      "MetricHub"
+    ],
+    "forbidden_words": [
+      "!"
+    ],
+    "required_hashtags": [
+      "#Observability"
+    ],
+    "max_char_limit": 150,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality",
+    "human_review_status": "PENDING_REVIEW",
+    "human_reviewer": null,
+    "human_override_pass": null,
+    "human_notes": ""
+  },
+  {
+    "id": "synth_13",
+    "category": "realtime_search_grounding",
+    "task_type": "search_grounded_tweet",
+    "query": "Highlight how OpenTelemetry spans trace multi-turn LangGraph nodes.",
+    "candidate_tweet": "OpenTelemetry spans map each LangGraph node transition and tool call into one unified trace tree.",
+    "ground_truth_reference": "OpenTelemetry spans map each LangGraph node transition and tool call into one unified trace tree.",
+    "must_include": [
+      "OpenTelemetry",
+      "LangGraph"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality",
+    "human_review_status": "PENDING_REVIEW",
+    "human_reviewer": null,
+    "human_override_pass": null,
+    "human_notes": ""
+  }
+]

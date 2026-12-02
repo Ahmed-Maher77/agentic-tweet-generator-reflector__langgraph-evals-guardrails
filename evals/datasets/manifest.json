@@ -1,6 +1,6 @@
 {
   "dataset_version": "1.0.0",
-  "generated_at": "2026-12-02T14:45:51.217429+00:00",
+  "generated_at": "2026-12-02T14:50:31.871903+00:00",
   "hash_algorithm": "sha256_lf_normalized",
   "files": {
     "adjudication.json": {
@@ -42,6 +42,14 @@
     "rag_search.json": {
       "sha256": "1d9a2aef82c2fe9b3d76bc2841ebfb268f26ca3e34eef5530bd3d2f82d62fe04",
       "record_count": 3
+    },
+    "synthetic_examples-stub.json": {
+      "sha256": "e65936c842e5a4a85ed1dfc7d8fd5bb6d7549ad74624a2bf12ff779ad840cebe",
+      "record_count": 15
+    },
+    "synthetic_human_review_sample-stub.json": {
+      "sha256": "d17c55781502c463fc4903f1f4eb4ce8143a01540dc1bb678fbbbf0f301c0a6d",
+      "record_count": 5
     },
     "system_specific.json": {
       "sha256": "8f7996ef23c8c4cb375f36160a62e839b709f31b811596deb6bf73a3a4f87183",
