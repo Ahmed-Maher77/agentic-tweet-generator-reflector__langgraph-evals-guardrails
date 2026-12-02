@@ -310,6 +310,52 @@ class Settings(BaseSettings):
         description="Whether output LLM judge fails open on network/provider errors.",
     )
 
+    # --- Resilience, Structured Repair & Audit Configuration ---
+    llm_max_retries: int = Field(
+        default=2,
+        ge=0,
+        le=10,
+        description="SDK-level maximum retries for transient LLM API errors.",
+    )
+    llm_timeout_sec: float = Field(
+        default=30.0,
+        ge=1.0,
+        le=300.0,
+        description="Request timeout in seconds for LLM API calls.",
+    )
+    structured_output_max_retries: int = Field(
+        default=3,
+        ge=1,
+        le=10,
+        description="Maximum attempts for structured output schema repair loop.",
+    )
+    structured_output_backoff_base_sec: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=30.0,
+        description="Initial exponential backoff delay (seconds) between structured repair attempts.",
+    )
+    structured_output_backoff_max_sec: float = Field(
+        default=8.0,
+        ge=0.0,
+        le=60.0,
+        description="Maximum exponential backoff delay (seconds) between structured repair attempts.",
+    )
+    schema_violation_log_path: str = Field(
+        default="logs/schema_violations.jsonl",
+        description="JSONL file path where structured output schema violations are logged.",
+    )
+    audit_log_path: str = Field(
+        default="logs/agent_audit.jsonl",
+        description="Central JSONL audit log path for all agent actions and tool calls.",
+    )
+    clarification_confidence_threshold: float = Field(
+        default=0.65,
+        ge=0.0,
+        le=1.0,
+        description="Minimum confidence required to proceed without asking the user for clarification.",
+    )
+
     # --- Logging ---
     log_level: str = Field(
         default="INFO",

@@ -10,6 +10,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 from app.config import Settings, get_settings
 from app.llm.client import get_structured_model
+from app.llm.repair import invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.prompts.reviewer import REVIEWER_SYSTEM_PROMPT, REVIEWER_USER_PROMPT
 from app.reflection.schemas import ReviewResult
@@ -125,7 +126,13 @@ def evaluate_tweet(
             attempt=attempt,
             max_tweet_length=cfg.max_tweet_length,
         )
-        raw_result: ReviewResult = model.invoke(messages)  # type: ignore[assignment]
+        raw_result = invoke_structured_with_repair(
+            model=model,
+            messages=messages,
+            schema=ReviewResult,
+            caller="reflection_reviewer",
+            settings=cfg,
+        )
 
         # Apply deterministic threshold enforcement
         final_result = apply_threshold_policy(

@@ -7,6 +7,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from app.config import Settings, get_settings
 from app.guardrails.schemas import GuardrailCheckResult, SafetyClassification
 from app.llm.client import get_structured_model
+from app.llm.repair import invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.prompts.safety import SAFETY_SYSTEM_PROMPT, SAFETY_USER_PROMPT
 
@@ -35,7 +36,13 @@ def check_semantic_safety(
             ("user", SAFETY_USER_PROMPT),
         ])
         messages = prompt.format_messages(user_query=user_query)
-        result: SafetyClassification = model.invoke(messages)  # type: ignore[assignment]
+        result = invoke_structured_with_repair(
+            model=model,
+            messages=messages,
+            schema=SafetyClassification,
+            caller="semantic_safety",
+            settings=cfg,
+        )
 
         if not result.allowed:
             return GuardrailCheckResult(

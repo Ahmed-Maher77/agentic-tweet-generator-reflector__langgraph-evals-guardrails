@@ -7,6 +7,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from app.config import Settings, get_settings
 from app.guardrails.schemas import GuardrailCheckResult, OutputJudgeEvaluation
 from app.llm.client import get_structured_model
+from app.llm.repair import invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.prompts.judge import JUDGE_SYSTEM_PROMPT, JUDGE_USER_PROMPT
 
@@ -103,7 +104,13 @@ def evaluate_output_judge(
             tweet=tweet,
         )
 
-        evaluation: OutputJudgeEvaluation = model.invoke(messages)  # type: ignore[assignment]
+        evaluation = invoke_structured_with_repair(
+            model=model,
+            messages=messages,
+            schema=OutputJudgeEvaluation,
+            caller="output_judge",
+            settings=cfg,
+        )
 
         passed, failures = evaluate_judge_thresholds(evaluation, settings=cfg)
 

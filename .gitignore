@@ -63,3 +63,6 @@ PROJECT_PLAN.md
 
 # --- DeepEval ---
 .deepeval/
+
+# --- Runtime JSONL Logs ---
+logs/
