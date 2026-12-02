@@ -17,6 +17,7 @@
     "mean_overall": 0.8804,
     "pass_rate": 0.75,
     "mean_rougeL": 0.5161,
+    "rouge_backend": "rouge_score",
     "mean_bleu": 0.2875,
     "mean_semantic_similarity": 0.5819
   },
@@ -71,6 +72,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.8302,
       "rougeL": 0.7925,
+      "rouge_backend": "rouge_score",
       "bleu": 0.5703,
       "semantic_similarity": 0.852
     },
@@ -87,6 +89,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.8571,
       "rougeL": 0.8571,
+      "rouge_backend": "rouge_score",
       "bleu": 0.5348,
       "semantic_similarity": 0.8121
     },
@@ -103,6 +106,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.6667,
       "rougeL": 0.6667,
+      "rouge_backend": "rouge_score",
       "bleu": 0.4315,
       "semantic_similarity": 0.6576
     },
@@ -119,6 +123,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.6452,
       "rougeL": 0.5806,
+      "rouge_backend": "rouge_score",
       "bleu": 0.3541,
       "semantic_similarity": 0.6495
     },
@@ -135,6 +140,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.7368,
       "rougeL": 0.7368,
+      "rouge_backend": "rouge_score",
       "bleu": 0.3623,
       "semantic_similarity": 0.7022
     },
@@ -151,6 +157,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.375,
       "rougeL": 0.375,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2187,
       "semantic_similarity": 0.4666
     },
@@ -167,6 +174,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.5946,
       "rougeL": 0.5946,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2371,
       "semantic_similarity": 0.6014
     },
@@ -183,6 +191,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.7222,
       "rougeL": 0.6111,
+      "rouge_backend": "rouge_score",
       "bleu": 0.3831,
       "semantic_similarity": 0.7971
     },
@@ -199,6 +208,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.7143,
       "rougeL": 0.7143,
+      "rouge_backend": "rouge_score",
       "bleu": 0.5969,
       "semantic_similarity": 0.6887
     },
@@ -215,6 +225,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.5882,
       "rougeL": 0.5882,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1323,
       "semantic_similarity": 0.5429
     },
@@ -231,6 +242,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.7368,
       "rougeL": 0.7368,
+      "rouge_backend": "rouge_score",
       "bleu": 0.4198,
       "semantic_similarity": 0.7201
     },
@@ -247,6 +259,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.2143,
       "rougeL": 0.2143,
+      "rouge_backend": "rouge_score",
       "bleu": 0.0851,
       "semantic_similarity": 0.2441
     },
@@ -263,6 +276,7 @@
       "constraint_score": 0.5,
       "rouge1": 0.1667,
       "rougeL": 0.1667,
+      "rouge_backend": "rouge_score",
       "bleu": 0.0783,
       "semantic_similarity": 0.2157
     },
@@ -279,6 +293,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.6875,
       "rougeL": 0.5,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2873,
       "semantic_similarity": 0.6056
     },
@@ -295,6 +310,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.5333,
       "rougeL": 0.4,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1362,
       "semantic_similarity": 0.5745
     },
@@ -311,6 +327,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.6061,
       "rougeL": 0.303,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1058,
       "semantic_similarity": 0.6024
     },
@@ -327,6 +344,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.2857,
       "rougeL": 0.2286,
+      "rouge_backend": "rouge_score",
       "bleu": 0.0534,
       "semantic_similarity": 0.3638
     },
@@ -343,6 +361,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.5625,
       "rougeL": 0.5,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2016,
       "semantic_similarity": 0.5188
     },
@@ -359,6 +378,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.6415,
       "rougeL": 0.6415,
+      "rouge_backend": "rouge_score",
       "bleu": 0.3712,
       "semantic_similarity": 0.6552
     },
@@ -375,6 +395,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.3256,
       "rougeL": 0.3256,
+      "rouge_backend": "rouge_score",
       "bleu": 0.0926,
       "semantic_similarity": 0.3504
     },
@@ -391,6 +412,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.381,
       "rougeL": 0.381,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1287,
       "semantic_similarity": 0.47
     },
@@ -407,6 +429,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.4865,
       "rougeL": 0.4324,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2287,
       "semantic_similarity": 0.6375
     },
@@ -423,6 +446,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.3111,
       "rougeL": 0.2667,
+      "rouge_backend": "rouge_score",
       "bleu": 0.0925,
       "semantic_similarity": 0.3644
     },
@@ -439,6 +463,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.4,
       "rougeL": 0.2857,
+      "rouge_backend": "rouge_score",
       "bleu": 0.0872,
       "semantic_similarity": 0.395
     },
@@ -455,6 +480,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.6087,
       "rougeL": 0.5652,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2213,
       "semantic_similarity": 0.6743
     },
@@ -471,6 +497,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.48,
       "rougeL": 0.28,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1175,
       "semantic_similarity": 0.5543
     },
@@ -487,6 +514,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.766,
       "rougeL": 0.766,
+      "rouge_backend": "rouge_score",
       "bleu": 0.458,
       "semantic_similarity": 0.7792
     },
@@ -503,6 +531,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.7727,
       "rougeL": 0.7273,
+      "rouge_backend": "rouge_score",
       "bleu": 0.3757,
       "semantic_similarity": 0.7672
     },
@@ -519,6 +548,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.5714,
       "rougeL": 0.4762,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1985,
       "semantic_similarity": 0.4985
     },
@@ -535,6 +565,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.2581,
       "rougeL": 0.2581,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1151,
       "semantic_similarity": 0.2741
     },
@@ -551,6 +582,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.55,
       "rougeL": 0.35,
+      "rouge_backend": "rouge_score",
       "bleu": 0.109,
       "semantic_similarity": 0.3895
     },
@@ -567,6 +599,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.6829,
       "rougeL": 0.6341,
+      "rouge_backend": "rouge_score",
       "bleu": 0.3182,
       "semantic_similarity": 0.6607
     },
@@ -583,6 +616,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.4706,
       "rougeL": 0.2353,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1764,
       "semantic_similarity": 0.313
     },
@@ -599,6 +633,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.6111,
       "rougeL": 0.4444,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1326,
       "semantic_similarity": 0.5489
     },
@@ -615,6 +650,7 @@
       "constraint_score": 1.0,
       "rouge1": 1.0,
       "rougeL": 1.0,
+      "rouge_backend": "rouge_score",
       "bleu": 1.0,
       "semantic_similarity": 1.0
     },
@@ -631,6 +667,7 @@
       "constraint_score": 1.0,
       "rouge1": 1.0,
       "rougeL": 1.0,
+      "rouge_backend": "rouge_score",
       "bleu": 1.0,
       "semantic_similarity": 1.0
     },
@@ -647,6 +684,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.8235,
       "rougeL": 0.8235,
+      "rouge_backend": "rouge_score",
       "bleu": 0.4941,
       "semantic_similarity": 0.8459
     },
@@ -663,6 +701,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.2759,
       "rougeL": 0.2069,
+      "rouge_backend": "rouge_score",
       "bleu": 0.162,
       "semantic_similarity": 0.2643
     },
@@ -679,6 +718,7 @@
       "constraint_score": 1.0,
       "rouge1": 1.0,
       "rougeL": 1.0,
+      "rouge_backend": "rouge_score",
       "bleu": 1.0,
       "semantic_similarity": 1.0
     },
@@ -695,6 +735,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.5833,
       "rougeL": 0.5833,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2078,
       "semantic_similarity": 0.5121
     },
@@ -711,6 +752,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.6286,
       "rougeL": 0.5143,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1326,
       "semantic_similarity": 0.6977
     },
@@ -727,6 +769,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.7647,
       "rougeL": 0.7059,
+      "rouge_backend": "rouge_score",
       "bleu": 0.5248,
       "semantic_similarity": 0.7548
     },
@@ -743,6 +786,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.7097,
       "rougeL": 0.5806,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2177,
       "semantic_similarity": 0.6389
     },
@@ -759,6 +803,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.4242,
       "rougeL": 0.3636,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1199,
       "semantic_similarity": 0.4775
     },
@@ -775,6 +820,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.7097,
       "rougeL": 0.6452,
+      "rouge_backend": "rouge_score",
       "bleu": 0.3957,
       "semantic_similarity": 0.6041
     },
@@ -791,6 +837,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.7059,
       "rougeL": 0.4118,
+      "rouge_backend": "rouge_score",
       "bleu": 0.2416,
       "semantic_similarity": 0.6931
     },
@@ -807,6 +854,7 @@
       "constraint_score": 0.75,
       "rouge1": 0.0,
       "rougeL": 0.0,
+      "rouge_backend": "rouge_score",
       "bleu": 0.0744,
       "semantic_similarity": 0.0292
     },
@@ -823,6 +871,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.5,
       "rougeL": 0.4375,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1425,
       "semantic_similarity": 0.5826
     },
@@ -839,6 +888,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.0,
       "rougeL": 0.0,
+      "rouge_backend": "not_applicable",
       "bleu": 0.0,
       "semantic_similarity": 0.0
     },
@@ -855,6 +905,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.0,
       "rougeL": 0.0,
+      "rouge_backend": "not_applicable",
       "bleu": 0.0,
       "semantic_similarity": 0.0
     },
@@ -871,6 +922,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.0,
       "rougeL": 0.0,
+      "rouge_backend": "not_applicable",
       "bleu": 0.0,
       "semantic_similarity": 0.0
     },
@@ -887,6 +939,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.0,
       "rougeL": 0.0,
+      "rouge_backend": "not_applicable",
       "bleu": 0.0,
       "semantic_similarity": 0.0
     },
@@ -903,6 +956,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.0,
       "rougeL": 0.0,
+      "rouge_backend": "not_applicable",
       "bleu": 0.0,
       "semantic_similarity": 0.0
     },
@@ -919,6 +973,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.5405,
       "rougeL": 0.4865,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1323,
       "semantic_similarity": 0.5986
     },
@@ -935,6 +990,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.4118,
       "rougeL": 0.4118,
+      "rouge_backend": "rouge_score",
       "bleu": 0.1159,
       "semantic_similarity": 0.4476
     },
@@ -951,6 +1007,7 @@
       "constraint_score": 1.0,
       "rouge1": 0.0,
       "rougeL": 0.0,
+      "rouge_backend": "not_applicable",
       "bleu": 0.0,
       "semantic_similarity": 0.0
     }

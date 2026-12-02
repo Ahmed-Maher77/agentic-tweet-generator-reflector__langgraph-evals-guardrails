@@ -76,3 +76,38 @@ jobs:
         with:
           name: eval-gate-reports
           path: artifacts/*
+
+  eval-regression-real-llm:
+    # Manual only: the CI gate above uses stub models and cannot detect real prompt-quality regressions.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for provider secrets
+        id: secrets
+        run: |
+          if [ -n "$OPENAI_API_KEY" ] || [ -n "$GROQ_API_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No provider API keys configured; skipping real-LLM regression."
+          fi
+      - uses: astral-sh/setup-uv@v4
+        if: steps.secrets.outputs.present == 'true'
+      - name: Set up Python 3.12 and sync dependencies
+        if: steps.secrets.outputs.present == 'true'
+        run: uv sync --all-extras --python 3.12
+      - name: Run prompt regression gate with real LLM writer and judge
+        if: steps.secrets.outputs.present == 'true'
+        run: |
+          mkdir -p artifacts
+          uv run python scripts/run_regression.py --max-drop-pct 5.0 --output-dir artifacts
+      - name: Upload real-LLM regression report
+        if: always() && steps.secrets.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-regression-real-llm-report
+          path: artifacts/*

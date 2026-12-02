@@ -16,6 +16,8 @@ Every prompt registered in `PROMPT_REGISTRY` (`app/prompts/registry.py`) must de
 
 ---
 
+> **Limits of the CI merge gate**: the gate that runs in CI (`scripts/run_regression.py --stub`) uses the deterministic stub writer and stub judge. It guards dataset/pipeline wiring and stub behaviour only and **cannot detect real prompt-quality regressions**. To qualify a real prompt or model change, run the regression without `--stub` (needs provider API keys or Ollama), either locally or through the manual `workflow_dispatch` job `eval-regression-real-llm` in `.github/workflows/ci-evals.yml` (skipped when secrets are absent). The real run compares against `evals/baselines/gold_baseline.json`, which must be created once with `--init-baseline`; a missing baseline is an error, never a silent pass.
+
 ## 2. Prompt Lifecycle Stages
 
 1. **Authoring (`draft`)**:
@@ -26,7 +28,7 @@ Every prompt registered in `PROMPT_REGISTRY` (`app/prompts/registry.py`) must de
    - Run the regression suite (`scripts/run_regression.py --prompt-id <candidate> --max-drop-pct 5.0`) and verify the merge gate passes.
 3. **Production Promotion (`production`)**:
    - Promote only when A/B delta is non-negative (`wins_b >= wins_a` or clear rubric improvement), regression gate passes, and all behavioral + unit tests pass.
-   - Update the stored baseline (`scripts/run_regression.py --update-baseline`) in the same PR.
+   - Update the stored baseline (`scripts/run_regression.py --update-baseline`) in the same PR. The update is refused unless the gate passed (use `--force` only for a deliberate, reviewed reset); first-time creation uses `--init-baseline`.
 4. **Deprecation & Retirement (`deprecated`)**:
    - Mark superseded prompts `lifecycle_stage="deprecated"` for at least one release cycle before removal so rollback to the prior version remains trivial.
 

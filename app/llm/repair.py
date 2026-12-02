@@ -23,12 +23,18 @@ T = TypeVar("T", bound=BaseModel)
 
 _VIOLATION_LOG_LOCK = threading.Lock()
 
+
+
+class StructuredOutputError(ValueError):
+    """Raised when a model response cannot be coerced into the target schema (None, unparsable, unsupported)."""
+
+
+# Only genuine schema/parse failures are retried; provider/config ValueError/TypeError propagate.
 _SCHEMA_ERRORS = (
     ValidationError,
     OutputParserException,
-    ValueError,
-    TypeError,
     json.JSONDecodeError,
+    StructuredOutputError,
 )
 
 
@@ -76,18 +82,18 @@ def _coerce_to_schema(raw: Any, schema: type[T]) -> tuple[T, str]:
         return raw, raw.model_dump_json()
 
     if raw is None:
-        raise ValueError(f"Model returned None instead of {schema.__name__}")
+        raise StructuredOutputError(f"Model returned None instead of {schema.__name__}")
 
     if isinstance(raw, dict):
         if "parsed" in raw and "parsing_error" in raw:
             if raw["parsing_error"] is not None:
                 raw_msg = _serialize_failed_output(raw.get("raw"))
-                raise ValueError(f"{raw['parsing_error']} | raw={raw_msg}")
+                raise StructuredOutputError(f"{raw['parsing_error']} | raw={raw_msg}")
             parsed = raw["parsed"]
             if isinstance(parsed, schema):
                 return parsed, parsed.model_dump_json()
             if parsed is None:
-                raise ValueError("Parsed output was None")
+                raise StructuredOutputError("Parsed output was None")
             return schema.model_validate(parsed), _serialize_failed_output(parsed)
         return schema.model_validate(raw), _serialize_failed_output(raw)
 
@@ -101,7 +107,7 @@ def _coerce_to_schema(raw: Any, schema: type[T]) -> tuple[T, str]:
     if isinstance(raw, BaseModel):
         return schema.model_validate(raw.model_dump()), raw.model_dump_json()
 
-    raise ValueError(f"Unsupported structured output type: {type(raw).__name__}")
+    raise StructuredOutputError(f"Unsupported structured output type: {type(raw).__name__}")
 
 
 def log_schema_violation(

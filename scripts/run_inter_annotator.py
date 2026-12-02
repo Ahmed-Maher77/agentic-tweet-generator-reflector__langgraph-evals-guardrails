@@ -52,7 +52,7 @@ def render_markdown(report: dict[str, Any]) -> str:
     lines.extend([
         "",
         "## Adjudication Coverage",
-        f"- **Total Field-Level Disagreements**: `{report['all_disagreements_count']}`",
+        f"- **Items With At Least One Disagreement (any field)**: `{report['all_disagreements_count']}`",
         f"- **Adjudicated Records**: `{report['adjudicated_count']}`",
         f"- **Unresolved Disagreements**: `{len(report['unresolved_disagreement_ids'])}`",
     ])

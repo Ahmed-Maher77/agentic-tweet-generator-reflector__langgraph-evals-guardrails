@@ -6,6 +6,13 @@ import math
 import re
 from collections import Counter
 
+from app.logging_config import get_logger
+
+logger = get_logger(__name__)
+
+ROUGE_BACKEND_PACKAGE = "rouge_score"
+ROUGE_BACKEND_FALLBACK = "builtin_fallback"
+
 
 def _tokenize_words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9_#]+", text.lower())
@@ -46,10 +53,10 @@ def _f1_overlap(pred_items: list[tuple[str, ...]], ref_items: list[tuple[str, ..
     return (2.0 * precision * recall) / (precision + recall)
 
 
-def compute_rouge_scores(prediction: str, reference: str) -> dict[str, float]:
-    """Compute ROUGE-1, ROUGE-2, and ROUGE-L F1 scores in [0.0, 1.0]."""
+def compute_rouge_scores_with_backend(prediction: str, reference: str) -> tuple[dict[str, float], str]:
+    """Compute ROUGE-1/2/L F1 in [0.0, 1.0] and return (scores, backend used)."""
     if not prediction.strip() or not reference.strip():
-        return {"rouge1": 0.0, "rouge2": 0.0, "rougeL": 0.0}
+        return {"rouge1": 0.0, "rouge2": 0.0, "rougeL": 0.0}, ROUGE_BACKEND_PACKAGE
 
     try:
         from rouge_score import rouge_scorer
@@ -60,8 +67,14 @@ def compute_rouge_scores(prediction: str, reference: str) -> dict[str, float]:
             "rouge1": round(float(scores["rouge1"].fmeasure), 4),
             "rouge2": round(float(scores["rouge2"].fmeasure), 4),
             "rougeL": round(float(scores["rougeL"].fmeasure), 4),
-        }
-    except Exception:
+        }, ROUGE_BACKEND_PACKAGE
+    except Exception as exc:
+        logger.warning(
+            "rouge_backend_fallback",
+            backend=ROUGE_BACKEND_FALLBACK,
+            error=str(exc),
+            note="rouge_score unavailable or failed; using unstemmed built-in ROUGE, scores not comparable to rouge_score",
+        )
         pred_tokens = _tokenize_words(prediction)
         ref_tokens = _tokenize_words(reference)
         r1 = _f1_overlap(_ngrams(pred_tokens, 1), _ngrams(ref_tokens, 1))
@@ -77,7 +90,12 @@ def compute_rouge_scores(prediction: str, reference: str) -> dict[str, float]:
             "rouge1": round(r1, 4),
             "rouge2": round(r2, 4),
             "rougeL": round(rl, 4),
-        }
+        }, ROUGE_BACKEND_FALLBACK
+
+
+def compute_rouge_scores(prediction: str, reference: str) -> dict[str, float]:
+    """Compute ROUGE-1, ROUGE-2, and ROUGE-L F1 scores in [0.0, 1.0]."""
+    return compute_rouge_scores_with_backend(prediction, reference)[0]
 
 
 def compute_bleu_score(prediction: str, reference: str, max_n: int = 4) -> float:

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
-from evals.regression import run_prompt_regression
+from evals.regression import BaselineMissingError, run_prompt_regression
 from evals.stub_models import STUB_REPORT_HEADER
 
 DATASETS_DIR = Path(__file__).resolve().parent.parent / "evals" / "datasets"
@@ -46,29 +47,58 @@ def render_markdown(report: dict[str, Any], *, is_stub: bool) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run prompt regression suite and CI merge gate")
     parser.add_argument("--dataset", type=Path, default=DATASETS_DIR / "gold_dataset.json")
     parser.add_argument("--prompt-id", type=str, default="writer_system")
-    parser.add_argument("--baseline-path", type=Path, default=BASELINES_DIR / "gold_baseline-stub.json")
+    parser.add_argument(
+        "--baseline-path",
+        type=Path,
+        default=None,
+        help="Baseline JSON (default: gold_baseline-stub.json with --stub, gold_baseline.json otherwise).",
+    )
     parser.add_argument("--output-dir", type=Path, default=REPORTS_DIR)
     parser.add_argument("--max-drop-pct", type=float, default=5.0)
     parser.add_argument("--min-score", type=float, default=0.70)
-    parser.add_argument("--update-baseline", action="store_true")
+    parser.add_argument(
+        "--update-baseline",
+        action="store_true",
+        help="Overwrite the baseline with this run; refused unless the gate passed (or --force).",
+    )
+    parser.add_argument(
+        "--init-baseline",
+        action="store_true",
+        help="Create the baseline if it does not exist yet (otherwise a missing baseline is an error).",
+    )
+    parser.add_argument("--force", action="store_true", help="Allow --update-baseline even when the gate failed.")
     parser.add_argument("--stub", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.baseline_path is None:
+        args.baseline_path = BASELINES_DIR / ("gold_baseline-stub.json" if args.stub else "gold_baseline.json")
 
     examples = json.loads(args.dataset.read_text(encoding="utf-8"))
-    report = run_prompt_regression(
-        examples=examples,
-        prompt_id=args.prompt_id,
-        use_stub=args.stub,
-        baseline_path=args.baseline_path,
-        max_drop_pct=args.max_drop_pct,
-        min_score=args.min_score,
-    )
+    try:
+        report = run_prompt_regression(
+            examples=examples,
+            prompt_id=args.prompt_id,
+            use_stub=args.stub,
+            baseline_path=args.baseline_path,
+            init_baseline=args.init_baseline,
+            max_drop_pct=args.max_drop_pct,
+            min_score=args.min_score,
+        )
+    except BaselineMissingError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
-    if args.update_baseline:
+    gate_passed = bool(report["gate"]["passed"])
+    write_baseline = (args.update_baseline or report["baseline_initialized"]) and (gate_passed or args.force)
+    if args.update_baseline and not gate_passed and not args.force:
+        print("ERROR: refusing to update baseline because the regression gate failed (use --force to override).", file=sys.stderr)
+    elif report["baseline_initialized"] and not gate_passed and not args.force:
+        print("ERROR: refusing to initialize baseline because the regression gate failed (use --force to override).", file=sys.stderr)
+
+    if write_baseline:
         args.baseline_path.parent.mkdir(parents=True, exist_ok=True)
         baseline_payload = {
             "provenance_notice": STUB_REPORT_HEADER if args.stub else "Real LLM baseline",
@@ -79,7 +109,7 @@ def main() -> int:
             "total_examples": report["total_examples"],
         }
         args.baseline_path.write_text(json.dumps(baseline_payload, indent=2) + "\n", encoding="utf-8")
-        print(f"Updated baseline at {args.baseline_path} -> {baseline_payload['baseline_score']}")
+        print(f"Wrote baseline at {args.baseline_path} -> {baseline_payload['baseline_score']}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     suffix = "-stub" if args.stub else ""

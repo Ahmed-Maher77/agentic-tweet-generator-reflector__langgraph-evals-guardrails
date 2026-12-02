@@ -5,9 +5,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from app.config import Settings
 from evals.ab_testing import run_ab_evaluation
-from evals.regression import check_regression_gate, run_prompt_regression
+from evals.regression import BaselineMissingError, check_regression_gate, run_prompt_regression
+from scripts.run_regression import main as regression_main
 
 DATASETS_DIR = Path(__file__).resolve().parent.parent / "evals" / "datasets"
 
@@ -46,6 +49,68 @@ class TestRegressionGate:
         assert report["gate"]["passed"] is True
         assert report["prompt_metadata"]["prompt_id"] == "writer_system"
         assert report["prompt_metadata"]["owner"] == "tweet-studio-team"
+
+
+class TestBaselineEnforcement:
+    """A missing baseline must be an explicit error, never a silent self-comparison."""
+
+    @staticmethod
+    def _dataset(tmp_path: Path) -> Path:
+        gold = json.loads((DATASETS_DIR / "gold_dataset.json").read_text(encoding="utf-8"))[:12]
+        path = tmp_path / "gold_subset.json"
+        path.write_text(json.dumps(gold), encoding="utf-8")
+        return path
+
+    def _argv(self, tmp_path: Path, baseline: Path, *extra: str) -> list[str]:
+        return [
+            "--stub",
+            "--dataset",
+            str(self._dataset(tmp_path)),
+            "--baseline-path",
+            str(baseline),
+            "--output-dir",
+            str(tmp_path / "out"),
+            *extra,
+        ]
+
+    def test_missing_baseline_raises(self, tmp_path: Path, test_settings: Settings) -> None:
+        gold = json.loads((DATASETS_DIR / "gold_dataset.json").read_text(encoding="utf-8"))[:6]
+        with pytest.raises(BaselineMissingError):
+            run_prompt_regression(
+                examples=gold,
+                use_stub=True,
+                baseline_path=tmp_path / "absent.json",
+                settings=test_settings,
+            )
+
+    def test_cli_exits_nonzero_when_baseline_missing(self, tmp_path: Path) -> None:
+        baseline = tmp_path / "absent.json"
+        assert regression_main(self._argv(tmp_path, baseline)) == 2
+        assert not baseline.exists()
+
+    def test_init_baseline_creates_baseline_then_gate_uses_it(self, tmp_path: Path) -> None:
+        baseline = tmp_path / "new_baseline.json"
+        assert regression_main(self._argv(tmp_path, baseline, "--init-baseline")) == 0
+        assert baseline.exists()
+        assert regression_main(self._argv(tmp_path, baseline)) == 0
+
+    def test_update_baseline_refused_when_gate_failed(self, tmp_path: Path) -> None:
+        baseline = tmp_path / "high_baseline.json"
+        baseline.write_text(json.dumps({"baseline_score": 0.9999}), encoding="utf-8")
+        assert regression_main(self._argv(tmp_path, baseline, "--update-baseline", "--min-score", "0.99")) == 1
+        assert json.loads(baseline.read_text(encoding="utf-8")) == {"baseline_score": 0.9999}
+
+    def test_update_baseline_with_force_overwrites_after_failed_gate(self, tmp_path: Path) -> None:
+        baseline = tmp_path / "high_baseline.json"
+        baseline.write_text(json.dumps({"baseline_score": 0.9999}), encoding="utf-8")
+        assert regression_main(self._argv(tmp_path, baseline, "--update-baseline", "--force", "--min-score", "0.99")) == 1
+        assert json.loads(baseline.read_text(encoding="utf-8"))["baseline_score"] < 0.9999
+
+    def test_update_baseline_allowed_when_gate_passed(self, tmp_path: Path) -> None:
+        baseline = tmp_path / "low_baseline.json"
+        baseline.write_text(json.dumps({"baseline_score": 0.10}), encoding="utf-8")
+        assert regression_main(self._argv(tmp_path, baseline, "--update-baseline")) == 0
+        assert json.loads(baseline.read_text(encoding="utf-8"))["baseline_score"] > 0.10
 
 
 class TestABEvaluationWorkflow:

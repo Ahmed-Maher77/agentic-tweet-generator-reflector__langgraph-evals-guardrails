@@ -3,16 +3,23 @@
 from __future__ import annotations
 
 import json
+import sys
 import threading
 import time
 from pathlib import Path
+from unittest.mock import patch
+
+import pytest
 
 from evals.batch_eval import BatchEvalThresholds, run_batch_evaluation
 from evals.drift import compute_ks_test, compute_psi, detect_query_drift
 from evals.judge_drift import evaluate_judge_drift
 from evals.metrics.text_metrics import (
+    ROUGE_BACKEND_FALLBACK,
+    ROUGE_BACKEND_PACKAGE,
     compute_bleu_score,
     compute_rouge_scores,
+    compute_rouge_scores_with_backend,
     compute_semantic_similarity,
 )
 from evals.stub_models import STUB_REPORT_HEADER, DeterministicStubJudge
@@ -132,3 +139,18 @@ class TestSyntheticDataAndQueryDrift:
         control = [rng.choice(baseline_queries) for _ in range(len(baseline_queries))]
         control_report = detect_query_drift(baseline_queries, control)
         assert control_report["drift_detected"] is False
+
+
+class TestRougeBackendReporting:
+    """The ROUGE fallback must be visible: warning logged and backend recorded."""
+
+    def test_fallback_backend_is_reported(self) -> None:
+        with patch.dict(sys.modules, {"rouge_score": None}):
+            scores, backend = compute_rouge_scores_with_backend("fast python graphs", "fast python graph")
+        assert backend == ROUGE_BACKEND_FALLBACK
+        assert scores["rouge1"] > 0.0
+
+    def test_package_backend_is_reported_when_available(self) -> None:
+        pytest.importorskip("rouge_score")
+        _, backend = compute_rouge_scores_with_backend("fast python graphs", "fast python graph")
+        assert backend == ROUGE_BACKEND_PACKAGE

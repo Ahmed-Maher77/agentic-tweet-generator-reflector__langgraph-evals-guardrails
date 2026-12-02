@@ -205,3 +205,47 @@ class TestRepairLoopWiredToAllStructuredCallSites:
         )
         assert res.needs_clarification is False
         assert mock_model.invoke.call_count == 2
+
+
+class TestSchemaErrorNarrowing:
+    """Provider/config errors must propagate immediately instead of being retried as schema violations."""
+
+    @pytest.mark.parametrize("exc", [ValueError("bad provider config"), TypeError("bad arg")])
+    def test_provider_value_and_type_errors_propagate_without_retry(
+        self, tmp_path: Path, test_settings: Settings, exc: Exception
+    ) -> None:
+        log_file = tmp_path / "violations.jsonl"
+        mock_model = MagicMock()
+        mock_model.invoke.side_effect = exc
+        sleeps: list[float] = []
+
+        with pytest.raises(type(exc)):
+            invoke_structured_with_repair(
+                model=mock_model,
+                messages=[HumanMessage(content="x")],
+                schema=ReviewResult,
+                caller="t",
+                max_attempts=3,
+                log_path=log_file,
+                sleep_fn=sleeps.append,
+                settings=test_settings,
+            )
+        assert mock_model.invoke.call_count == 1
+        assert sleeps == []
+        assert not log_file.exists()
+
+    def test_none_output_is_still_a_retried_schema_error(self, tmp_path: Path, test_settings: Settings) -> None:
+        mock_model = MagicMock()
+        mock_model.invoke.return_value = None
+        with pytest.raises(SchemaValidationExhaustedError):
+            invoke_structured_with_repair(
+                model=mock_model,
+                messages=[HumanMessage(content="x")],
+                schema=ReviewResult,
+                caller="t",
+                max_attempts=2,
+                log_path=tmp_path / "v.jsonl",
+                sleep_fn=lambda _s: None,
+                settings=test_settings,
+            )
+        assert mock_model.invoke.call_count == 2

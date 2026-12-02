@@ -72,6 +72,11 @@ def main() -> int:
         f"Baseline dataset: `{args.gold_dataset.name}` (`{len(baseline_queries)}` queries). "
         "Thresholds: `PSI >= 0.25` or `KS p-value < 0.05`.",
         "",
+        "> Caveats: the `oov_rate` PSI always uses the degenerate-baseline branch (the baseline OOV rate is "
+        "constant 0 by construction), so it is not a binned PSI. Section 1 is a bootstrap resample of the "
+        "baseline itself and is only a plumbing check that the detector reports no drift on identical "
+        "distributions.",
+        "",
     ]
     md_lines.extend(_render_table("1. In-Distribution Gold Bootstrap Sample", in_dist_report))
     md_lines.extend(_render_table("2. Out-of-Distribution / Shifted Batch (Verification)", shifted_report))

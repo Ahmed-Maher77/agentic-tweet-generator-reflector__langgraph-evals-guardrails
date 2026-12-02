@@ -10,6 +10,7 @@
   },
   "total_examples": 56,
   "stub_mode": true,
+  "baseline_initialized": false,
   "summary": {
     "mean_correctness": 0.881,
     "mean_relevance": 0.8212,
@@ -17,6 +18,7 @@
     "mean_overall": 0.8891,
     "pass_rate": 0.75,
     "mean_rougeL": 0.2419,
+    "rouge_backend": "rouge_score",
     "mean_bleu": 0.0979,
     "mean_semantic_similarity": 0.3487
   },

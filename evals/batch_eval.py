@@ -14,7 +14,7 @@ from app.prompts.trust import assemble_trusted_messages
 from evals.metrics.hf_eval_metrics import compute_constraint_adherence
 from evals.metrics.text_metrics import (
     compute_bleu_score,
-    compute_rouge_scores,
+    compute_rouge_scores_with_backend,
     compute_semantic_similarity,
 )
 
@@ -100,7 +100,11 @@ def _evaluate_one(
         required_hashtags=example.get("required_hashtags", []),
         max_char_limit=int(example.get("max_char_limit", 280)),
     )
-    rouge = compute_rouge_scores(tweet, reference) if reference else {"rouge1": 0.0, "rouge2": 0.0, "rougeL": 0.0}
+    rouge, rouge_backend = (
+        compute_rouge_scores_with_backend(tweet, reference)
+        if reference
+        else ({"rouge1": 0.0, "rouge2": 0.0, "rougeL": 0.0}, "not_applicable")
+    )
     bleu = compute_bleu_score(tweet, reference) if reference else 0.0
     sem_sim = compute_semantic_similarity(tweet, reference) if reference else 0.0
 
@@ -117,6 +121,7 @@ def _evaluate_one(
         "constraint_score": compliance["score"],
         "rouge1": rouge["rouge1"],
         "rougeL": rouge["rougeL"],
+        "rouge_backend": rouge_backend,
         "bleu": bleu,
         "semantic_similarity": sem_sim,
     }
@@ -160,6 +165,8 @@ def run_batch_evaluation(
     pass_rate = round(sum(1 for r in ordered_results if r["passed"]) / n, 4)
 
     ref_items = [r for r in ordered_results if r["rougeL"] > 0 or r["bleu"] > 0 or r["semantic_similarity"] > 0]
+    rouge_backends = sorted({r["rouge_backend"] for r in ordered_results if r["rouge_backend"] != "not_applicable"})
+    rouge_backend_summary = "+".join(rouge_backends) if rouge_backends else "not_applicable"
     mean_rouge_l = round(sum(r["rougeL"] for r in ref_items) / len(ref_items), 4) if ref_items else 0.0
     mean_bleu = round(sum(r["bleu"] for r in ref_items) / len(ref_items), 4) if ref_items else 0.0
     mean_sem = round(sum(r["semantic_similarity"] for r in ref_items) / len(ref_items), 4) if ref_items else 0.0
@@ -202,6 +209,7 @@ def run_batch_evaluation(
             "mean_overall": mean_overall,
             "pass_rate": pass_rate,
             "mean_rougeL": mean_rouge_l,
+            "rouge_backend": rouge_backend_summary,
             "mean_bleu": mean_bleu,
             "mean_semantic_similarity": mean_sem,
         },

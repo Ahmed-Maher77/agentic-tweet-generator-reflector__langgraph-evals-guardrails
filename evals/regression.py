@@ -19,6 +19,10 @@ from evals.batch_eval import BatchEvalThresholds, LiveLLMJudge, run_batch_evalua
 from evals.stub_models import DeterministicStubJudge, DeterministicStubWriterLLM
 
 
+class BaselineMissingError(FileNotFoundError):
+    """Raised when a regression baseline is expected but does not exist (and init was not requested)."""
+
+
 class RegressionGateResult(BaseModel):
     """Result of comparing current prompt evaluation score against stored baseline."""
 
@@ -72,11 +76,16 @@ def run_prompt_regression(
     use_stub: bool = True,
     max_workers: int = 8,
     baseline_path: Path | None = None,
+    init_baseline: bool = False,
     max_drop_pct: float = 5.0,
     min_score: float = 0.70,
     settings: Settings | None = None,
 ) -> dict[str, Any]:
-    """Run a registered prompt across the gold set and evaluate against stored baseline."""
+    """Run a registered prompt across the gold set and evaluate against stored baseline.
+
+    Raises BaselineMissingError when ``baseline_path`` is given but absent, unless ``init_baseline``
+    is True (explicit bootstrap: the gate then compares the run against itself).
+    """
     prompt_entry = get_prompt(prompt_id)
 
     if settings is not None:
@@ -125,9 +134,18 @@ def run_prompt_regression(
     current_score = float(batch_report["summary"]["mean_overall"])
 
     baseline_score = current_score
-    if baseline_path is not None and baseline_path.exists():
-        base_data = json.loads(baseline_path.read_text(encoding="utf-8"))
-        baseline_score = float(base_data["baseline_score"])
+    baseline_initialized = False
+    if baseline_path is not None:
+        if baseline_path.exists():
+            base_data = json.loads(baseline_path.read_text(encoding="utf-8"))
+            baseline_score = float(base_data["baseline_score"])
+        elif init_baseline:
+            baseline_initialized = True
+        else:
+            raise BaselineMissingError(
+                f"Regression baseline not found at {baseline_path}. "
+                "Create one explicitly with --init-baseline; the gate will not silently compare against itself."
+            )
 
     gate = check_regression_gate(
         current_score=current_score,
@@ -140,6 +158,7 @@ def run_prompt_regression(
         "prompt_metadata": prompt_entry.metadata.model_dump(),
         "total_examples": len(examples),
         "stub_mode": use_stub,
+        "baseline_initialized": baseline_initialized,
         "summary": batch_report["summary"],
         "per_category": batch_report["per_category"],
         "gate": gate.model_dump(),

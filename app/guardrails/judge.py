@@ -5,10 +5,10 @@ from typing import Any
 from app.config import Settings, get_settings
 from app.guardrails.schemas import GuardrailCheckResult, OutputJudgeEvaluation
 from app.llm.client import get_structured_model
-from app.llm.repair import invoke_structured_with_repair
+from app.llm.repair import SchemaValidationExhaustedError, invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.prompts.judge import JUDGE_SYSTEM_PROMPT, JUDGE_USER_PROMPT
-from app.prompts.trust import assemble_trusted_messages
+from app.prompts.trust import TrustBoundaryError, assemble_trusted_messages
 
 logger = get_logger(__name__)
 
@@ -153,7 +153,20 @@ def evaluate_output_judge(
             risk_score=0.0,
         )
 
+    except (TrustBoundaryError, SchemaValidationExhaustedError) as exc:
+        # Integrity/validation failures are never a reason to skip the judge: always fail closed.
+        logger.error(
+            "output_llm_judge_integrity_error", error=str(exc), error_type=type(exc).__name__
+        )
+        return GuardrailCheckResult(
+            passed=False,
+            reason=f"Output LLM Judge could not complete safely: {exc}",
+            check_name="output_llm_judge_failed_closed",
+            category="system_error",
+            risk_level="high",
+        )
     except Exception as exc:
+        # Provider/transport errors only: honour the configured fail-open policy.
         logger.error("output_llm_judge_error", error=str(exc))
         if not cfg.fail_open_output_judge:
             return GuardrailCheckResult(

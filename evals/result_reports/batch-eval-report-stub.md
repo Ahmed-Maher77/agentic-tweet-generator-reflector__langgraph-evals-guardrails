@@ -14,7 +14,7 @@ Generated with a deterministic stub model — not real model quality
 | Format | 0.8991 | >= 0.70 |
 | Overall | 0.8804 | >= 0.75 |
 | Pass Rate | 75.00% | >= 65.0% |
-| ROUGE-L (ref items) | 0.5161 | - |
+| ROUGE-L (ref items, backend: `rouge_score`) | 0.5161 | - |
 | BLEU (ref items) | 0.2875 | - |
 | Semantic Similarity (ref items) | 0.5819 | - |
 

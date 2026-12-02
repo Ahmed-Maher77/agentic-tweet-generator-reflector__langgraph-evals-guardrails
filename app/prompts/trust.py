@@ -29,9 +29,15 @@ TRUST_POLICY: dict[TrustSource, TrustLevel] = {
     TrustSource.RETRIEVED: TrustLevel.UNTRUSTED,
 }
 
-_TRUST_TAG_PATTERN = re.compile(r"<\s*/?\s*trust\b[^>]*>", re.IGNORECASE)
-_TRUSTED_ATTR_PATTERN = re.compile(r'level\s*=\s*["\']trusted["\']', re.IGNORECASE)
-_UNTRUSTED_ATTR_PATTERN = re.compile(r'level\s*=\s*["\']untrusted["\']', re.IGNORECASE)
+# Matches any (possibly unterminated) trust tag fragment so spoofed tags cannot survive sanitization.
+_TRUST_TAG_PATTERN = re.compile(r"<\s*/?\s*trust\b[^>]*>?", re.IGNORECASE)
+_TRUSTED_ATTR_PATTERN = re.compile(r'level\s*=\s*["\']?\s*trusted\b["\']?', re.IGNORECASE)
+# Structural scanner: every <trust ...> / </trust> tag found in an assembled message.
+_TRUST_TAG_SCAN_PATTERN = re.compile(r"<\s*(/?)\s*trust\b([^>]*)>", re.IGNORECASE)
+_UNTRUSTED_OPEN_TAG_PATTERN = re.compile(
+    r'<trust level="untrusted" source="(?:user|retrieved)"(?: label="[A-Za-z0-9_.:-]{1,64}")?>'
+)
+_LABEL_INVALID_CHARS = re.compile(r"[^A-Za-z0-9_.:-]")
 
 TRUST_POLICY_DIRECTIVE = (
     "[TRUST BOUNDARY POLICY]: Content inside <trust level=\"trusted\" source=\"system\"> "
@@ -46,8 +52,14 @@ class TrustBoundaryError(ValueError):
 
 
 def sanitize_trust_tag_spoofing(text: str) -> str:
-    """Neutralize spoofed <trust ...> or </trust> tags inside untrusted content."""
-    return _TRUST_TAG_PATTERN.sub("[REDACTED_TRUST_TAG]", text)
+    """Neutralize spoofed <trust ...> tags and bare level="trusted" text inside untrusted content."""
+    text = _TRUST_TAG_PATTERN.sub("[REDACTED_TRUST_TAG]", text)
+    return _TRUSTED_ATTR_PATTERN.sub("[REDACTED_TRUST_LEVEL]", text)
+
+
+def sanitize_trust_label(label: str) -> str:
+    """Restrict a tag label to a safe attribute-value alphabet so it cannot break out of the tag."""
+    return _LABEL_INVALID_CHARS.sub("_", label)[:64]
 
 
 def wrap_with_trust_tag(
@@ -73,7 +85,8 @@ def wrap_with_trust_tag(
     if required_trust == TrustLevel.UNTRUSTED:
         body = sanitize_trust_tag_spoofing(body)
 
-    label_attr = f' label="{label}"' if label else ""
+    safe_label = sanitize_trust_label(label) if label else ""
+    label_attr = f' label="{safe_label}"' if safe_label else ""
     return (
         f'<trust level="{required_trust.value}" source="{resolved_source.value}"{label_attr}>\n'
         f"{body}\n"
@@ -123,8 +136,26 @@ def assemble_trusted_messages(
     return messages
 
 
+def _untrusted_blocks_are_well_formed(content: str) -> bool:
+    """Check that content consists solely of well-formed, non-nested untrusted <trust> wrappers."""
+    depth = 0
+    blocks = 0
+    for match in _TRUST_TAG_SCAN_PATTERN.finditer(content):
+        if match.group(1):
+            if depth != 1:
+                return False
+            depth = 0
+            blocks += 1
+        else:
+            if depth != 0 or not _UNTRUSTED_OPEN_TAG_PATTERN.fullmatch(match.group(0)):
+                return False
+            depth = 1
+    return depth == 0 and blocks > 0
+
+
 def verify_trust_tags(messages: list[BaseMessage]) -> bool:
-    """Verify that system messages are tagged trusted and human/tool messages are strictly untrusted."""
+    """Structurally verify that system messages are tagged trusted and human/tool messages contain
+    only well-formed untrusted wrapper blocks (body text is not inspected, only tag structure)."""
     has_system = False
     for msg in messages:
         content = str(msg.content)
@@ -132,9 +163,6 @@ def verify_trust_tags(messages: list[BaseMessage]) -> bool:
             has_system = True
             if 'level="trusted"' not in content or 'source="system"' not in content:
                 return False
-        elif isinstance(msg, (HumanMessage, ToolMessage)):
-            if _TRUSTED_ATTR_PATTERN.search(content):
-                return False
-            if not _UNTRUSTED_ATTR_PATTERN.search(content):
-                return False
+        elif isinstance(msg, (HumanMessage, ToolMessage)) and not _untrusted_blocks_are_well_formed(content):
+            return False
     return has_system

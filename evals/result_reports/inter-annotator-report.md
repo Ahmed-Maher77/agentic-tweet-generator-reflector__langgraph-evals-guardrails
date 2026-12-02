@@ -28,6 +28,6 @@ The dataset owner must review Label Set A and the adjudication before kappa can 
 | Format | 85.71% | 0.8889 | 0.5098 |
 
 ## Adjudication Coverage
-- **Total Field-Level Disagreements**: `25`
+- **Items With At Least One Disagreement (any field)**: `25`
 - **Adjudicated Records**: `25`
 - **Unresolved Disagreements**: `0`

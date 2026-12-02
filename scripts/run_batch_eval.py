@@ -36,7 +36,7 @@ def render_markdown(report: dict[str, Any], *, is_stub: bool) -> str:
         f"| Format | {s['mean_format']:.4f} | >= {report['thresholds']['min_format']:.2f} |",
         f"| Overall | {s['mean_overall']:.4f} | >= {report['thresholds']['min_overall']:.2f} |",
         f"| Pass Rate | {s['pass_rate'] * 100:.2f}% | >= {report['thresholds']['min_pass_rate'] * 100:.1f}% |",
-        f"| ROUGE-L (ref items) | {s['mean_rougeL']:.4f} | - |",
+        f"| ROUGE-L (ref items, backend: `{s['rouge_backend']}`) | {s['mean_rougeL']:.4f} | - |",
         f"| BLEU (ref items) | {s['mean_bleu']:.4f} | - |",
         f"| Semantic Similarity (ref items) | {s['mean_semantic_similarity']:.4f} | - |",
         "",

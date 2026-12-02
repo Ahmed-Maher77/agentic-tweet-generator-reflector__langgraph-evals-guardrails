@@ -2,6 +2,8 @@
 
 Baseline dataset: `gold_dataset.json` (`56` queries). Thresholds: `PSI >= 0.25` or `KS p-value < 0.05`.
 
+> Caveats: the `oov_rate` PSI always uses the degenerate-baseline branch (the baseline OOV rate is constant 0 by construction), so it is not a binned PSI. Section 1 is a bootstrap resample of the baseline itself and is only a plumbing check that the detector reports no drift on identical distributions.
+
 ## 1. In-Distribution Gold Bootstrap Sample
 - **Drift Detected**: `False`
 - **Drifted Features**: `none`
