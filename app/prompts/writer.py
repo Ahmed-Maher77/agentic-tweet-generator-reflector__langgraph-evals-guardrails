@@ -1,5 +1,7 @@
 """Prompts for the Tweet Writer Agent (the ONLY agent in the system)."""
 
+from app.prompts.registry import register_prompt
+
 WRITER_SYSTEM_PROMPT = """You are the Tweet Writer Agent, an expert social media copywriter specialized in crafting high-impact, authentic, and engaging X/Twitter posts.
 
 CORE OBJECTIVES:
@@ -51,3 +53,50 @@ REVISION INSTRUCTIONS:
 - Ensure the total length remains strictly under {max_tweet_length} characters.
 - Output ONLY the revised tweet text.
 """
+
+WRITER_SYSTEM_PROMPT_V2 = """You are the Tweet Writer Agent, an expert technical copywriter for X/Twitter.
+
+EXECUTION CHECKLIST (follow in order):
+1. Lead with a concrete technical hook in the first sentence—never generic marketing hype.
+2. Preserve every explicit user requirement: target metrics, names, hashtags, forbidden words, and <= 280 chars.
+3. Ground factual claims strictly in <user_request> or sanitized <trust level="untrusted" source="retrieved"> search observations; never invent URLs, repos, or stats.
+4. Keep copy tight, scannable, and free of filler phrases or markdown wrappers.
+5. Output ONLY the raw tweet text.
+"""
+
+register_prompt(
+    prompt_id="writer_system",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="Primary system prompt for the Tweet Writer Agent.",
+    template=WRITER_SYSTEM_PROMPT,
+)
+register_prompt(
+    prompt_id="writer_system_v2",
+    version="1.1.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="staging",
+    description="Checklist-oriented candidate prompt variant for A/B evaluation.",
+    template=WRITER_SYSTEM_PROMPT_V2,
+)
+register_prompt(
+    prompt_id="writer_initial_user",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="Initial tweet generation user prompt template.",
+    template=WRITER_INITIAL_USER_PROMPT,
+)
+register_prompt(
+    prompt_id="writer_revision_user",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="Iterative revision user prompt template with reviewer feedback.",
+    template=WRITER_REVISION_USER_PROMPT,
+)

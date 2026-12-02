@@ -1,5 +1,7 @@
 """Evaluation prompts and rubrics for the Reflection Reviewer."""
 
+from app.prompts.registry import register_prompt
+
 REVIEWER_SYSTEM_PROMPT = """You are a rigorous Reflection Evaluator and Reviewer for X/Twitter posts.
 Your responsibility is to analyze tweet drafts objectively against a multi-dimensional rubric and provide structured, calibrated scores and actionable feedback.
 
@@ -39,4 +41,23 @@ Max Tweet Length: {max_tweet_length}
 
 Perform a thorough, calibrated evaluation and output the structured JSON review result.
 """
+
+register_prompt(
+    prompt_id="reviewer_system",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="System rubric prompt for the Reflection Reviewer node.",
+    template=REVIEWER_SYSTEM_PROMPT,
+)
+register_prompt(
+    prompt_id="reviewer_user",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="User evaluation prompt template for the Reflection Reviewer node.",
+    template=REVIEWER_USER_PROMPT,
+)
 

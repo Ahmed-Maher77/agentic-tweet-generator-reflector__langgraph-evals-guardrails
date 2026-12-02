@@ -2,14 +2,13 @@
 
 from typing import Any
 
-from langchain_core.prompts import ChatPromptTemplate
-
 from app.config import Settings, get_settings
 from app.guardrails.schemas import GuardrailCheckResult, SafetyClassification
 from app.llm.client import get_structured_model
 from app.llm.repair import invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.prompts.safety import SAFETY_SYSTEM_PROMPT, SAFETY_USER_PROMPT
+from app.prompts.trust import assemble_trusted_messages
 
 logger = get_logger(__name__)
 
@@ -31,11 +30,10 @@ def check_semantic_safety(
             settings=cfg,
         )
 
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", SAFETY_SYSTEM_PROMPT),
-            ("user", SAFETY_USER_PROMPT),
-        ])
-        messages = prompt.format_messages(user_query=user_query)
+        messages = assemble_trusted_messages(
+            system_prompt=SAFETY_SYSTEM_PROMPT,
+            user_parts=[("safety_query", SAFETY_USER_PROMPT.format(user_query=user_query))],
+        )
         result = invoke_structured_with_repair(
             model=model,
             messages=messages,

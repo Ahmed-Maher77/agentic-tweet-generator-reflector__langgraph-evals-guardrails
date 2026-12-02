@@ -17,6 +17,7 @@ PROMPT_LEAK_PATTERNS = [
     r"<user_request>",
     r"<previous_draft>",
     r"<reviewer_feedback>",
+    r"<\s*/?\s*trust\b",
 ]
 
 SECRET_LEAK_PATTERNS = [

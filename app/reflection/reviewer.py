@@ -6,13 +6,12 @@ deterministic PASS/REVISE decisions against configured thresholds.
 
 from typing import Any, Literal
 
-from langchain_core.prompts import ChatPromptTemplate
-
 from app.config import Settings, get_settings
 from app.llm.client import get_structured_model
 from app.llm.repair import invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.prompts.reviewer import REVIEWER_SYSTEM_PROMPT, REVIEWER_USER_PROMPT
+from app.prompts.trust import assemble_trusted_messages
 from app.reflection.schemas import ReviewResult
 
 logger = get_logger(__name__)
@@ -116,15 +115,15 @@ def evaluate_tweet(
             settings=cfg,
         )
 
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", REVIEWER_SYSTEM_PROMPT),
-            ("user", REVIEWER_USER_PROMPT),
-        ])
-        messages = prompt.format_messages(
+        user_prompt_text = REVIEWER_USER_PROMPT.format(
             user_query=user_query,
             tweet=tweet,
             attempt=attempt,
             max_tweet_length=cfg.max_tweet_length,
+        )
+        messages = assemble_trusted_messages(
+            system_prompt=REVIEWER_SYSTEM_PROMPT,
+            user_parts=[("review_request", user_prompt_text)],
         )
         raw_result = invoke_structured_with_repair(
             model=model,

@@ -2,14 +2,13 @@
 
 from typing import Any
 
-from langchain_core.prompts import ChatPromptTemplate
-
 from app.config import Settings, get_settings
 from app.guardrails.schemas import GuardrailCheckResult, OutputJudgeEvaluation
 from app.llm.client import get_structured_model
 from app.llm.repair import invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.prompts.judge import JUDGE_SYSTEM_PROMPT, JUDGE_USER_PROMPT
+from app.prompts.trust import assemble_trusted_messages
 
 logger = get_logger(__name__)
 
@@ -95,13 +94,14 @@ def evaluate_output_judge(
             settings=cfg,
         )
 
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", JUDGE_SYSTEM_PROMPT),
-            ("user", JUDGE_USER_PROMPT),
-        ])
-        messages = prompt.format_messages(
-            user_query=user_query,
-            tweet=tweet,
+        messages = assemble_trusted_messages(
+            system_prompt=JUDGE_SYSTEM_PROMPT,
+            user_parts=[
+                (
+                    "judge_evaluation_input",
+                    JUDGE_USER_PROMPT.format(user_query=user_query, tweet=tweet),
+                )
+            ],
         )
 
         evaluation = invoke_structured_with_repair(

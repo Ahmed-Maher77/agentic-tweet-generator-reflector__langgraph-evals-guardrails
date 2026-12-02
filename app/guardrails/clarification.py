@@ -3,7 +3,6 @@
 import re
 from typing import Any
 
-from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
@@ -11,6 +10,8 @@ from app.llm.client import get_structured_model
 from app.llm.repair import invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.models.schemas import ClarificationItem
+from app.prompts.registry import register_prompt
+from app.prompts.trust import assemble_trusted_messages
 
 logger = get_logger(__name__)
 
@@ -65,6 +66,25 @@ CLARIFICATION_USER_PROMPT = """Analyze the following user tweet prompt:
 Determine if this prompt is underspecified and requires missing details, or if it has enough context to generate directly.
 """
 
+register_prompt(
+    prompt_id="clarification_system",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="System instructions for prompt clarity and escalation analysis.",
+    template=CLARIFICATION_SYSTEM_PROMPT,
+)
+register_prompt(
+    prompt_id="clarification_user",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="User prompt template for prompt clarity and escalation analysis.",
+    template=CLARIFICATION_USER_PROMPT,
+)
+
 
 def analyze_prompt_clarifications(
     user_query: str,
@@ -86,11 +106,15 @@ def analyze_prompt_clarifications(
             settings=cfg,
         )
 
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", CLARIFICATION_SYSTEM_PROMPT),
-            ("user", CLARIFICATION_USER_PROMPT),
-        ])
-        messages = prompt.format_messages(user_query=user_query)
+        messages = assemble_trusted_messages(
+            system_prompt=CLARIFICATION_SYSTEM_PROMPT,
+            user_parts=[
+                (
+                    "clarification_input",
+                    CLARIFICATION_USER_PROMPT.format(user_query=user_query),
+                )
+            ],
+        )
         result = invoke_structured_with_repair(
             model=model,
             messages=messages,
