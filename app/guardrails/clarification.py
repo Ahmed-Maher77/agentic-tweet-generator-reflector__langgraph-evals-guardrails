@@ -3,13 +3,15 @@
 import re
 from typing import Any
 
-from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
 from app.llm.client import get_structured_model
+from app.llm.repair import invoke_structured_with_repair
 from app.logging_config import get_logger
 from app.models.schemas import ClarificationItem
+from app.prompts.registry import register_prompt
+from app.prompts.trust import assemble_trusted_messages
 
 logger = get_logger(__name__)
 
@@ -23,6 +25,12 @@ class ClarificationAnalysisResult(BaseModel):
             "(e.g., what an announced product/package does, the core problem it solves, "
             "or target tech stack) such that generating a tweet would force inventing ungrounded assumptions."
         )
+    )
+    confidence: float = Field(
+        default=1.0,
+        ge=0.0,
+        le=1.0,
+        description="Confidence score (0.0 to 1.0) that the prompt has enough context to proceed without clarification.",
     )
     reason: str = Field(
         default="",
@@ -58,6 +66,25 @@ CLARIFICATION_USER_PROMPT = """Analyze the following user tweet prompt:
 Determine if this prompt is underspecified and requires missing details, or if it has enough context to generate directly.
 """
 
+register_prompt(
+    prompt_id="clarification_system",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="System instructions for prompt clarity and escalation analysis.",
+    template=CLARIFICATION_SYSTEM_PROMPT,
+)
+register_prompt(
+    prompt_id="clarification_user",
+    version="1.0.0",
+    owner="tweet-studio-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="User prompt template for prompt clarity and escalation analysis.",
+    template=CLARIFICATION_USER_PROMPT,
+)
+
 
 def analyze_prompt_clarifications(
     user_query: str,
@@ -79,12 +106,41 @@ def analyze_prompt_clarifications(
             settings=cfg,
         )
 
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", CLARIFICATION_SYSTEM_PROMPT),
-            ("user", CLARIFICATION_USER_PROMPT),
-        ])
-        messages = prompt.format_messages(user_query=user_query)
-        result: ClarificationAnalysisResult = model.invoke(messages)  # type: ignore[assignment]
+        messages = assemble_trusted_messages(
+            system_prompt=CLARIFICATION_SYSTEM_PROMPT,
+            user_parts=[
+                (
+                    "clarification_input",
+                    CLARIFICATION_USER_PROMPT.format(user_query=user_query),
+                )
+            ],
+        )
+        result = invoke_structured_with_repair(
+            model=model,
+            messages=messages,
+            schema=ClarificationAnalysisResult,
+            caller="clarification_analyzer",
+            settings=cfg,
+        )
+
+        # Escalate to clarification if analyzer confidence falls below configured threshold
+        if result.confidence < cfg.clarification_confidence_threshold:
+            result.needs_clarification = True
+            if not result.reason:
+                result.reason = (
+                    f"Prompt confidence ({result.confidence:.2f}) is below threshold "
+                    f"({cfg.clarification_confidence_threshold:.2f}); please clarify key details."
+                )
+            if not result.questions:
+                result.questions = [
+                    ClarificationItem(
+                        id="q_core_subject",
+                        question="What specific product, announcement, or technical takeaway should the tweet highlight?",
+                        placeholder="e.g. FastGraph v1.2 async Python library with 3x speedup",
+                        key="core_subject",
+                        optional=False,
+                    )
+                ]
 
         # Post-process: Guarantee each question has a distinct, sanitized non-empty key and id
         if result and result.questions:

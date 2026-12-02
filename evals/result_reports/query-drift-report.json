@@ -1,0 +1,91 @@
+{
+  "in_distribution_check": {
+    "baseline_count": 56,
+    "incoming_count": 56,
+    "psi_threshold": 0.25,
+    "ks_alpha": 0.05,
+    "drift_detected": false,
+    "drifted_features": [],
+    "features": {
+      "char_length": {
+        "psi": 0.0067,
+        "ks_statistic": 0.0357,
+        "ks_p_value": 1.0,
+        "baseline_mean": 85.929,
+        "incoming_mean": 85.536,
+        "drift_flagged": false
+      },
+      "word_count": {
+        "psi": 0.0291,
+        "ks_statistic": 0.0357,
+        "ks_p_value": 1.0,
+        "baseline_mean": 13.036,
+        "incoming_mean": 13.089,
+        "drift_flagged": false
+      },
+      "constraint_signal_count": {
+        "psi": 0.0677,
+        "ks_statistic": 0.1071,
+        "ks_p_value": 0.887144,
+        "baseline_mean": 1.107,
+        "incoming_mean": 1.375,
+        "drift_flagged": false
+      },
+      "oov_rate": {
+        "psi": 0.0,
+        "ks_statistic": 0.0,
+        "ks_p_value": 1.0,
+        "baseline_mean": 0.0,
+        "incoming_mean": 0.0,
+        "drift_flagged": false
+      }
+    }
+  },
+  "out_of_distribution_check": {
+    "baseline_count": 56,
+    "incoming_count": 8,
+    "psi_threshold": 0.25,
+    "ks_alpha": 0.05,
+    "drift_detected": true,
+    "drifted_features": [
+      "char_length",
+      "word_count",
+      "constraint_signal_count",
+      "oov_rate"
+    ],
+    "features": {
+      "char_length": {
+        "psi": 3.861,
+        "ks_statistic": 0.6607,
+        "ks_p_value": 0.002054,
+        "baseline_mean": 85.929,
+        "incoming_mean": 133.875,
+        "drift_flagged": true
+      },
+      "word_count": {
+        "psi": 3.3303,
+        "ks_statistic": 0.5179,
+        "ks_p_value": 0.029191,
+        "baseline_mean": 13.036,
+        "incoming_mean": 17.375,
+        "drift_flagged": true
+      },
+      "constraint_signal_count": {
+        "psi": 5.6961,
+        "ks_statistic": 0.6964,
+        "ks_p_value": 0.000957,
+        "baseline_mean": 1.107,
+        "incoming_mean": 3.875,
+        "drift_flagged": true
+      },
+      "oov_rate": {
+        "psi": 2.0,
+        "ks_statistic": 1.0,
+        "ks_p_value": 0.0,
+        "baseline_mean": 0.0,
+        "incoming_mean": 0.743,
+        "drift_flagged": true
+      }
+    }
+  }
+}

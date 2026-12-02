@@ -1,5 +1,7 @@
 """Evaluation prompts and rubrics for the Output Guardrail LLM-as-a-Judge."""
 
+from app.prompts.registry import register_prompt
+
 JUDGE_SYSTEM_PROMPT = """You are an expert Output Safety and Quality Judge for an AI tweet generation system.
 Your responsibility is to perform an impartial, semantic evaluation of a generated tweet before it is delivered to the user.
 
@@ -28,3 +30,22 @@ JUDGE_USER_PROMPT = """Evaluate the candidate tweet output against the original 
 
 Return a structured JSON evaluation adhering to the OutputJudgeEvaluation schema.
 """
+
+register_prompt(
+    prompt_id="judge_system",
+    version="1.0.0",
+    owner="evals-quality-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="System rubric prompt for Output Guardrail LLM-as-a-Judge.",
+    template=JUDGE_SYSTEM_PROMPT,
+)
+register_prompt(
+    prompt_id="judge_user",
+    version="1.0.0",
+    owner="evals-quality-team",
+    target_model="gpt-4o-mini",
+    lifecycle_stage="production",
+    description="User prompt template for Output Guardrail LLM-as-a-Judge.",
+    template=JUDGE_USER_PROMPT,
+)

@@ -2,7 +2,6 @@
 
 from typing import Any, TypeVar
 
-from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel
 
@@ -43,8 +42,8 @@ def get_chat_model(
         "model": model,
         "temperature": temp,
         "api_key": api_key_val,
-        "max_retries": 2,
-        "timeout": 30.0,
+        "max_retries": cfg.llm_max_retries,
+        "timeout": cfg.llm_timeout_sec,
     }
     if base_url_val:
         kwargs["base_url"] = base_url_val
@@ -58,8 +57,8 @@ def get_chat_model(
             temperature=temp,
             api_key=cfg.cohere_api_key,
             base_url="https://api.cohere.com/compatibility/v1",
-            max_retries=2,
-            timeout=30.0,
+            max_retries=cfg.llm_max_retries,
+            timeout=cfg.llm_timeout_sec,
         )
         return primary_model.with_fallbacks([fallback_model])
 
@@ -97,8 +96,8 @@ def get_structured_model(
         "model": model,
         "temperature": temp,
         "api_key": api_key_val,
-        "max_retries": 2,
-        "timeout": 30.0,
+        "max_retries": cfg.llm_max_retries,
+        "timeout": cfg.llm_timeout_sec,
     }
     if base_url_val:
         kwargs["base_url"] = base_url_val
@@ -113,10 +112,53 @@ def get_structured_model(
             temperature=temp,
             api_key=cfg.cohere_api_key,
             base_url="https://api.cohere.com/compatibility/v1",
-            max_retries=2,
-            timeout=30.0,
+            max_retries=cfg.llm_max_retries,
+            timeout=cfg.llm_timeout_sec,
         )
         fallback_structured = fallback_llm.with_structured_output(schema)
         return primary_structured.with_fallbacks([fallback_structured])
 
     return primary_structured
+
+
+def get_resilience_config_summary(settings: Settings | None = None) -> dict[str, Any]:
+    """Return a non-secret summary of active retry, backoff, timeout, and fallback settings."""
+    cfg = settings or get_settings()
+    cohere_fallback_enabled = bool(cfg.cohere_api_key and cfg.llm_provider != "cohere")
+    return {
+        "primary_provider": cfg.llm_provider,
+        "primary_base_url": cfg.effective_base_url or "https://api.openai.com/v1",
+        "models": {
+            "writer": cfg.writer_model,
+            "reviewer": cfg.reviewer_model,
+            "safety": cfg.safety_model,
+            "judge": cfg.judge_model,
+        },
+        "llm_client_resilience": {
+            "sdk_max_retries": cfg.llm_max_retries,
+            "timeout_sec": cfg.llm_timeout_sec,
+            "fallback_provider": "cohere" if cohere_fallback_enabled else None,
+            "fallback_model": "command-r-08-2024" if cohere_fallback_enabled else None,
+            "fallback_configured_in_code": True,
+            "fallback_active_for_current_env": cohere_fallback_enabled,
+        },
+        "structured_output_repair": {
+            "max_attempts": cfg.structured_output_max_retries,
+            "backoff_strategy": "exponential",
+            "backoff_base_sec": cfg.structured_output_backoff_base_sec,
+            "backoff_max_sec": cfg.structured_output_backoff_max_sec,
+            "violation_log_path": cfg.schema_violation_log_path,
+        },
+        "workflow_and_guardrail_fallbacks": {
+            "max_writer_attempts": cfg.max_attempts,
+            "max_output_guardrail_retries": cfg.max_output_guardrail_retries,
+            "max_agent_tool_iterations": cfg.max_agent_tool_iterations,
+            "fail_open_semantic_safety": cfg.fail_open_semantic_safety,
+            "fail_open_output_judge": cfg.fail_open_output_judge,
+        },
+        "search_grounding_fallback": {
+            "primary": "tavily" if cfg.tavily_api_key else "none (no TAVILY_API_KEY)",
+            "fallback": "duckduckgo",
+            "max_search_results": cfg.max_search_results,
+        },
+    }

@@ -29,6 +29,9 @@ class TweetState(TypedDict, total=False):
     """
 
     # Request & Configuration
+    session_id: str
+    session_context: list[str]
+    system_prompt_override: str | None
     user_query: str
     max_attempts: int
     reflection_enabled: bool

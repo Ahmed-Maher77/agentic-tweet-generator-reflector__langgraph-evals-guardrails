@@ -1,0 +1,61 @@
+{
+  "total_items": 56,
+  "overall_pass": {
+    "percent_agreement": 0.8571,
+    "cohens_kappa": 0.641,
+    "confusion_matrix": {
+      "both_pass": 37,
+      "a_pass_b_fail": 7,
+      "a_fail_b_pass": 1,
+      "both_fail": 11
+    },
+    "disagreement_count": 8
+  },
+  "criteria": {
+    "correctness": {
+      "exact_agreement": 0.7679,
+      "quadratic_weighted_kappa": 0.7247,
+      "unweighted_kappa": 0.3259
+    },
+    "relevance": {
+      "exact_agreement": 0.5893,
+      "quadratic_weighted_kappa": 0.4284,
+      "unweighted_kappa": 0.1043
+    },
+    "format": {
+      "exact_agreement": 0.8571,
+      "quadratic_weighted_kappa": 0.8889,
+      "unweighted_kappa": 0.5098
+    }
+  },
+  "all_disagreements_count": 25,
+  "disagreement_ids": [
+    "gold_03",
+    "gold_06",
+    "gold_09",
+    "gold_12",
+    "gold_13",
+    "gold_16",
+    "gold_17",
+    "gold_19",
+    "gold_20",
+    "gold_23",
+    "gold_24",
+    "gold_32",
+    "gold_33",
+    "gold_36",
+    "gold_38",
+    "gold_39",
+    "gold_40",
+    "gold_41",
+    "gold_42",
+    "gold_43",
+    "gold_45",
+    "gold_46",
+    "gold_47",
+    "gold_54",
+    "gold_55"
+  ],
+  "adjudicated_count": 25,
+  "unresolved_disagreement_ids": []
+}

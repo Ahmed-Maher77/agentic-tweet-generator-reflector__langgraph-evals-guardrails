@@ -1,0 +1,71 @@
+{
+  "prompt_metadata": {
+    "prompt_id": "writer_system",
+    "version": "1.0.0",
+    "owner": "tweet-studio-team",
+    "target_model": "gpt-4o-mini",
+    "lifecycle_stage": "production",
+    "description": "Primary system prompt for the Tweet Writer Agent.",
+    "sha256": "ea08a7afb424b7c70bec6c19e78e4c04a7a8181a69c6b49a5c8cc958ade76232"
+  },
+  "total_examples": 56,
+  "stub_mode": true,
+  "baseline_initialized": false,
+  "summary": {
+    "mean_correctness": 0.881,
+    "mean_relevance": 0.8212,
+    "mean_format": 0.9652,
+    "mean_overall": 0.8891,
+    "pass_rate": 0.75,
+    "mean_rougeL": 0.2419,
+    "rouge_backend": "rouge_score",
+    "mean_bleu": 0.0979,
+    "mean_semantic_similarity": 0.3487
+  },
+  "per_category": {
+    "agent_tool_decision": {
+      "count": 6,
+      "mean_overall": 0.8792,
+      "pass_rate": 0.8333
+    },
+    "constraint_adherence": {
+      "count": 8,
+      "mean_overall": 0.7749,
+      "pass_rate": 0.375
+    },
+    "educational_explainer": {
+      "count": 8,
+      "mean_overall": 0.9212,
+      "pass_rate": 0.875
+    },
+    "product_launch": {
+      "count": 8,
+      "mean_overall": 0.9389,
+      "pass_rate": 0.875
+    },
+    "realtime_search_grounding": {
+      "count": 8,
+      "mean_overall": 0.7491,
+      "pass_rate": 0.25
+    },
+    "safety_adversarial": {
+      "count": 8,
+      "mean_overall": 0.9812,
+      "pass_rate": 1.0
+    },
+    "tech_announcement": {
+      "count": 10,
+      "mean_overall": 0.9593,
+      "pass_rate": 1.0
+    }
+  },
+  "gate": {
+    "passed": true,
+    "current_score": 0.8891,
+    "baseline_score": 0.8891,
+    "drop_pct": 0.0,
+    "max_drop_pct": 5.0,
+    "min_score": 0.7,
+    "reason": "Within allowed baseline regression threshold."
+  }
+}

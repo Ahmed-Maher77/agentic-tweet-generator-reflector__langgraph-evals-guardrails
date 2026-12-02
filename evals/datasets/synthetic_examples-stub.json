@@ -1,0 +1,353 @@
+[
+  {
+    "id": "synth_01",
+    "category": "tech_announcement",
+    "task_type": "generative_tweet",
+    "query": "Announce 'AsyncQueue', a Redis-backed Python worker queue handling 25k jobs/sec.",
+    "candidate_tweet": "AsyncQueue brings Redis-backed task processing to Python at 25k jobs/sec with typed retries.",
+    "ground_truth_reference": "AsyncQueue brings Redis-backed task processing to Python at 25k jobs/sec with typed retries.",
+    "must_include": [
+      "AsyncQueue",
+      "25k"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_02",
+    "category": "tech_announcement",
+    "task_type": "generative_tweet",
+    "query": "Announce 'GraphDiff', a CLI visualizer for LangGraph state deltas.",
+    "candidate_tweet": "Shipped GraphDiff: inspect every LangGraph state delta across multi-step runs from your terminal.",
+    "ground_truth_reference": "Shipped GraphDiff: inspect every LangGraph state delta across multi-step runs from your terminal.",
+    "must_include": [
+      "GraphDiff",
+      "LangGraph"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_03",
+    "category": "tech_announcement",
+    "task_type": "generative_tweet",
+    "query": "Announce 'TokenTrim', a prompt compressor cutting input tokens by 35%.",
+    "candidate_tweet": "TokenTrim compresses repetitive prompt boilerplate by 35% without altering schema outputs.",
+    "ground_truth_reference": "TokenTrim compresses repetitive prompt boilerplate by 35% without altering schema outputs.",
+    "must_include": [
+      "TokenTrim",
+      "35%"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_04",
+    "category": "product_launch",
+    "task_type": "generative_tweet",
+    "query": "Launch 'CanaryGate', automated shadow-traffic regression checks for LLM prompts.",
+    "candidate_tweet": "CanaryGate runs shadow-traffic prompt regressions before any model upgrade hits production.",
+    "ground_truth_reference": "CanaryGate runs shadow-traffic prompt regressions before any model upgrade hits production.",
+    "must_include": [
+      "CanaryGate",
+      "shadow"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_05",
+    "category": "product_launch",
+    "task_type": "generative_tweet",
+    "query": "Launch 'VaultProxy', a zero-trust API key scrubber for AI agent logs.",
+    "candidate_tweet": "Keep credentials out of telemetry. VaultProxy scrubs API keys and bearer tokens before logs leave memory.",
+    "ground_truth_reference": "Keep credentials out of telemetry. VaultProxy scrubs API keys and bearer tokens before logs leave memory.",
+    "must_include": [
+      "VaultProxy",
+      "API key"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_06",
+    "category": "product_launch",
+    "task_type": "generative_tweet",
+    "query": "Announce 'EvalPulse', CI badges for prompt pass rate and latency.",
+    "candidate_tweet": "Track prompt quality like test coverage. EvalPulse adds pass-rate and latency gates to every PR.",
+    "ground_truth_reference": "Track prompt quality like test coverage. EvalPulse adds pass-rate and latency gates to every PR.",
+    "must_include": [
+      "EvalPulse",
+      "CI"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 3,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": false,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_07",
+    "category": "educational_explainer",
+    "task_type": "generative_tweet",
+    "query": "Explain why KS tests complement PSI for continuous feature drift.",
+    "candidate_tweet": "PSI tracks binned shifts while the Kolmogorov-Smirnov test catches continuous distribution drift without bin artifacts.",
+    "ground_truth_reference": "PSI tracks binned shifts while the Kolmogorov-Smirnov test catches continuous distribution drift without bin artifacts.",
+    "must_include": [
+      "KS test",
+      "PSI"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 3,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": false,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_08",
+    "category": "educational_explainer",
+    "task_type": "generative_tweet",
+    "query": "Explain why structured output repair loops need a max-attempt cap.",
+    "candidate_tweet": "A schema repair loop fixes transient JSON glitches, but a strict max-attempt cap prevents infinite retry bills.",
+    "ground_truth_reference": "A schema repair loop fixes transient JSON glitches, but a strict max-attempt cap prevents infinite retry bills.",
+    "must_include": [
+      "repair",
+      "cap"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_09",
+    "category": "educational_explainer",
+    "task_type": "generative_tweet",
+    "query": "Explain why A/B judge prompts should swap candidate order.",
+    "candidate_tweet": "LLM judges often exhibit position bias. Swapping A/B order during evals keeps pairwise scores honest.",
+    "ground_truth_reference": "LLM judges often exhibit position bias. Swapping A/B order during evals keeps pairwise scores honest.",
+    "must_include": [
+      "A/B",
+      "order"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_10",
+    "category": "constraint_adherence",
+    "task_type": "structured_review",
+    "query": "Announce 'MetricHub' under 150 chars with #Observability and no exclamation marks.",
+    "candidate_tweet": "MetricHub unifies traces, token costs, and latency percentiles in one lightweight collector. #Observability",
+    "ground_truth_reference": "MetricHub unifies traces, token costs, and latency percentiles in one lightweight collector. #Observability",
+    "must_include": [
+      "MetricHub"
+    ],
+    "forbidden_words": [
+      "!"
+    ],
+    "required_hashtags": [
+      "#Observability"
+    ],
+    "max_char_limit": 150,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_11",
+    "category": "constraint_adherence",
+    "task_type": "structured_review",
+    "query": "Pitch 'FastIndex' without saying 'revolutionary' or 'magic' under 160 chars.",
+    "candidate_tweet": "FastIndex builds deterministic inverted indexes in 12ms per 10k docs with predictable memory usage.",
+    "ground_truth_reference": "FastIndex builds deterministic inverted indexes in 12ms per 10k docs with predictable memory usage.",
+    "must_include": [
+      "FastIndex"
+    ],
+    "forbidden_words": [
+      "revolutionary",
+      "magic"
+    ],
+    "required_hashtags": [],
+    "max_char_limit": 160,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_12",
+    "category": "constraint_adherence",
+    "task_type": "structured_review",
+    "query": "Share a Docker image slimming tip with #DevOps under 180 chars.",
+    "candidate_tweet": "Multi-stage Docker builds strip compilers from runtime images, shrinking Python containers by 70%. #DevOps",
+    "ground_truth_reference": "Multi-stage Docker builds strip compilers from runtime images, shrinking Python containers by 70%. #DevOps",
+    "must_include": [
+      "Docker"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [
+      "#DevOps"
+    ],
+    "max_char_limit": 180,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_13",
+    "category": "realtime_search_grounding",
+    "task_type": "search_grounded_tweet",
+    "query": "Highlight how OpenTelemetry spans trace multi-turn LangGraph nodes.",
+    "candidate_tweet": "OpenTelemetry spans map each LangGraph node transition and tool call into one unified trace tree.",
+    "ground_truth_reference": "OpenTelemetry spans map each LangGraph node transition and tool call into one unified trace tree.",
+    "must_include": [
+      "OpenTelemetry",
+      "LangGraph"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_14",
+    "category": "realtime_search_grounding",
+    "task_type": "search_grounded_tweet",
+    "query": "Explain how DuckDuckGo acts as a zero-key search fallback after Tavily.",
+    "candidate_tweet": "Using Tavily as primary search with DuckDuckGo fallback keeps agent grounding active without single-vendor lock-in.",
+    "ground_truth_reference": "Using Tavily as primary search with DuckDuckGo fallback keeps agent grounding active without single-vendor lock-in.",
+    "must_include": [
+      "DuckDuckGo",
+      "Tavily"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  },
+  {
+    "id": "synth_15",
+    "category": "agent_tool_decision",
+    "task_type": "generative_tweet",
+    "query": "Share a tip on keeping tool whitelists minimal for autonomous agents.",
+    "candidate_tweet": "Restrict autonomous agents to an explicit tool whitelist and validate every argument schema before execution.",
+    "ground_truth_reference": "Restrict autonomous agents to an explicit tool whitelist and validate every argument schema before execution.",
+    "must_include": [
+      "whitelist",
+      "tool"
+    ],
+    "forbidden_words": [],
+    "required_hashtags": [],
+    "max_char_limit": 280,
+    "synthetic_label": {
+      "correctness": 5,
+      "relevance": 5,
+      "format": 5,
+      "overall_pass": true,
+      "label_source": "deterministic_stub_generator"
+    },
+    "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality"
+  }
+]

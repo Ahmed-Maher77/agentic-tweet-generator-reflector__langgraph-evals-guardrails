@@ -1,0 +1,33 @@
+{
+  "stub_mode": true,
+  "all_passed": true,
+  "total_checks": 5,
+  "passed_checks": 5,
+  "checks": [
+    {
+      "name": "consistency_5x",
+      "passed": true,
+      "details": "len_stdev=0.0, mean_sim=1.0, var=0.0"
+    },
+    {
+      "name": "multi_turn_intermediate_states",
+      "passed": true,
+      "details": "nodes=['input_guardrails', 'writer', 'reflection', 'writer', 'reflection', 'output_guardrails']"
+    },
+    {
+      "name": "tool_call_order_and_args",
+      "passed": true,
+      "details": "queries=['Python 3.13 release', 'Python 3.13 PEP 703']"
+    },
+    {
+      "name": "context_retention_planted_fact",
+      "passed": true,
+      "details": "retained_codename=True, retained_18ms=True"
+    },
+    {
+      "name": "escalation_low_confidence_clarification",
+      "passed": true,
+      "details": "needs_clarification=True, questions=1"
+    }
+  ]
+}

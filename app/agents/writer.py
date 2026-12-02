@@ -7,13 +7,14 @@ Responsible for:
 4. Capped multi-turn tool calling loop with final cutoff notice.
 """
 
+import uuid
 from typing import Any
 
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import HumanMessage, ToolMessage
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import tool
 
+from app.audit import record_agent_action
 from app.config import Settings, get_settings
 from app.guardrails.tools import (
     sanitize_search_results,
@@ -22,6 +23,12 @@ from app.guardrails.tools import (
 )
 from app.llm.client import get_chat_model
 from app.logging_config import get_logger
+from app.prompts.trust import (
+    TrustSource,
+    assemble_trusted_messages,
+    wrap_retrieved_observation,
+    wrap_with_trust_tag,
+)
 from app.prompts.writer import (
     WRITER_INITIAL_USER_PROMPT,
     WRITER_REVISION_USER_PROMPT,
@@ -83,6 +90,9 @@ def run_writer_agent(
     search_enabled: bool = True,
     settings: Settings | None = None,
     llm: BaseChatModel | None = None,
+    session_context: list[str] | None = None,
+    system_prompt_override: str | None = None,
+    session_id: str | None = None,
 ) -> tuple[str, bool]:
     """Execute the Tweet Writer Agent with iterative tool calling.
 
@@ -96,11 +106,14 @@ def run_writer_agent(
         search_enabled: Whether real-time web search tool binding is active.
         settings: Application settings.
         llm: Optional injected LLM client (for testing).
+        session_context: Optional prior-turn context facts for multi-turn sessions.
+        system_prompt_override: Optional system prompt template override (for A/B testing).
 
     Returns:
         Tuple of (generated tweet text, boolean indicating if search was utilized).
     """
     cfg = settings or get_settings()
+    active_session_id = session_id or str(uuid.uuid4())
     model = llm or get_chat_model(
         model_name=cfg.writer_model,
         temperature=cfg.writer_temperature,
@@ -110,6 +123,13 @@ def run_writer_agent(
     is_revision = attempt > 1 and previous_tweet is not None
     is_search_active = search_enabled and cfg.search_enabled
     search_used = False
+    active_system_prompt = system_prompt_override or WRITER_SYSTEM_PROMPT
+
+    user_parts: list[tuple[str, str]] = []
+    if session_context:
+        context_block = "\n".join(f"- {item}" for item in session_context if item.strip())
+        if context_block:
+            user_parts.append(("session_context", context_block))
 
     if is_revision:
         logger.info(
@@ -124,11 +144,7 @@ def run_writer_agent(
             else "None specified. Improve overall impact and clarity."
         )
 
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", WRITER_SYSTEM_PROMPT),
-            ("user", WRITER_REVISION_USER_PROMPT),
-        ])
-        messages = prompt.format_messages(
+        revision_text = WRITER_REVISION_USER_PROMPT.format(
             user_query=user_query,
             previous_tweet=previous_tweet,
             feedback=feedback or "Refine the tweet for better clarity and impact.",
@@ -137,6 +153,7 @@ def run_writer_agent(
             max_attempts=max_attempts,
             max_tweet_length=cfg.max_tweet_length,
         )
+        user_parts.append(("revision_request", revision_text))
     else:
         logger.info(
             "writer_agent_generating_initial_tweet",
@@ -144,14 +161,16 @@ def run_writer_agent(
             max_attempts=max_attempts,
             search_enabled=is_search_active,
         )
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", WRITER_SYSTEM_PROMPT),
-            ("user", WRITER_INITIAL_USER_PROMPT),
-        ])
-        messages = prompt.format_messages(
+        initial_text = WRITER_INITIAL_USER_PROMPT.format(
             user_query=user_query,
             max_tweet_length=cfg.max_tweet_length,
         )
+        user_parts.append(("initial_request", initial_text))
+
+    messages = assemble_trusted_messages(
+        system_prompt=active_system_prompt,
+        user_parts=user_parts,
+    )
 
     # Bind tools if search is active
     model_with_tools: Any = None
@@ -178,11 +197,13 @@ def run_writer_agent(
             )
             # Final request: tool calling is disabled. Notify LLM to finalize output.
             final_notice = HumanMessage(
-                content=(
+                content=wrap_with_trust_tag(
                     "[SYSTEM NOTICE]: You have reached the maximum tool call limit and no more tool calls can be made. "
                     "Generate your final tweet response immediately using all available information. "
                     "If the lack of additional tool access negatively impacts the completeness, accuracy, or confidence of the response, "
-                    "explicitly notify the user of this limitation in your final response."
+                    "explicitly notify the user of this limitation in your final response.",
+                    source=TrustSource.USER,
+                    label="tool_cutoff_notice",
                 )
             )
             conversation_history.append(final_notice)
@@ -219,16 +240,57 @@ def run_writer_agent(
                     sanitized_results = sanitize_search_results(results)
                     observation = format_search_results_for_prompt(sanitized_results, engine)
                     search_used = True
+                    record_agent_action(
+                        session_id=active_session_id,
+                        action_type="tool_call",
+                        tool=call_name,
+                        inputs={"query": validated_input.query, "iteration": iteration},
+                        output={"engine": engine, "results_count": len(sanitized_results), "observation": observation},
+                        status="success",
+                        metadata={"attempt": attempt, "call_id": call_id},
+                        settings=cfg,
+                    )
                 except Exception as exc:
                     logger.warning("tool_action_guardrail_caught_error", error=str(exc))
                     observation = f"Search tool unavailable: {exc}. Proceed with internal knowledge."
+                    record_agent_action(
+                        session_id=active_session_id,
+                        action_type="tool_call",
+                        tool=call_name,
+                        inputs={"args": call_args, "iteration": iteration},
+                        output={"error": str(exc)},
+                        status="blocked_or_error",
+                        metadata={"attempt": attempt, "call_id": call_id},
+                        settings=cfg,
+                    )
 
-                conversation_history.append(ToolMessage(content=observation, tool_call_id=call_id))
+                conversation_history.append(
+                    ToolMessage(
+                        content=wrap_retrieved_observation(observation),
+                        tool_call_id=call_id,
+                    )
+                )
         else:
             raw_output = extract_message_text(response)
             break
 
     cleaned = clean_tweet_output(raw_output)
+
+    record_agent_action(
+        session_id=active_session_id,
+        action_type="generation",
+        tool="writer_agent",
+        inputs={
+            "user_query": user_query,
+            "attempt": attempt,
+            "max_attempts": max_attempts,
+            "search_enabled": is_search_active,
+        },
+        output={"tweet": cleaned, "tweet_length": len(cleaned), "search_used": search_used},
+        status="success",
+        metadata={"is_revision": is_revision},
+        settings=cfg,
+    )
 
     logger.info(
         "writer_agent_completed",

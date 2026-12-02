@@ -117,6 +117,8 @@ A production-grade, stateful AI system that generates high-quality, authentic X/
 
 ## 🔬 Multi-Framework AI Evaluation Suite
 
+The gold set's reference labels and adjudication were drafted by an AI coding assistant during this build and have not yet been reviewed by a human. The dataset owner must review both before its kappa can be read as human-vs-machine agreement; see the [labeling guide](docs/LABELING_GUIDE.md).
+
 The project includes an evaluation suite combining three complementary evaluation frameworks, executed offline for benchmarking and continuous regression testing:
 
 ```text
@@ -321,9 +323,16 @@ uv run pytest evals/test_runners/test_agentic_workflow.py -m llm -v
 
 ### 4. Code Quality & Linting
 ```bash
-uv run ruff check app tests evals
-uv run mypy app
+uv run ruff check app tests evals scripts
+uv run mypy app --python-version 3.12
 ```
+
+### 5. Skills Evidence & Evaluation Governance Docs
+- [**Skills Evidence Matrix (`docs/skills-evidence.md`)**](docs/skills-evidence.md) — Maps every evaluation, behavioral, prompt-governance, guardrail, and resilience requirement to its code, tests, commands, and reports.
+- [**Labeling Guide & Provenance (`docs/LABELING_GUIDE.md`)**](docs/LABELING_GUIDE.md)
+- [**Metric Selection Guide (`docs/METRIC_SELECTION_GUIDE.md`)**](docs/METRIC_SELECTION_GUIDE.md)
+- [**Prompt Lifecycle & Model Upgrades (`docs/PROMPT_LIFECYCLE_AND_MODEL_UPGRADES.md`)**](docs/PROMPT_LIFECYCLE_AND_MODEL_UPGRADES.md)
+- [**Provider Dependency & Resilience (`docs/PROVIDER_DEPENDENCY_AND_RESILIENCE.md`)**](docs/PROVIDER_DEPENDENCY_AND_RESILIENCE.md)
 
 ---
 

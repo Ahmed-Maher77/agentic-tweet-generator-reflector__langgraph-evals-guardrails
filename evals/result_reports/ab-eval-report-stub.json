@@ -1,0 +1,1233 @@
+{
+  "stub_mode": true,
+  "variant_a": {
+    "prompt_id": "writer_system",
+    "version": "1.0.0",
+    "owner": "tweet-studio-team",
+    "target_model": "gpt-4o-mini",
+    "lifecycle_stage": "production",
+    "description": "Primary system prompt for the Tweet Writer Agent.",
+    "sha256": "ea08a7afb424b7c70bec6c19e78e4c04a7a8181a69c6b49a5c8cc958ade76232"
+  },
+  "variant_b": {
+    "prompt_id": "writer_system_v2",
+    "version": "1.1.0",
+    "owner": "tweet-studio-team",
+    "target_model": "gpt-4o-mini",
+    "lifecycle_stage": "staging",
+    "description": "Checklist-oriented candidate prompt variant for A/B evaluation.",
+    "sha256": "c274de8337b00fdc7c2f5de894b822031bbb9e99541d4deec96f9c02e4918539"
+  },
+  "total_paired_cases": 50,
+  "summary": {
+    "mean_overall_a": 0.8758,
+    "mean_overall_b": 0.8764,
+    "mean_delta_b_minus_a": 0.0006,
+    "wins_a": 2,
+    "wins_b": 6,
+    "ties": 42,
+    "recommendation": "PROMOTE writer_system_v2 (v1.1.0)"
+  },
+  "paired_results": [
+    {
+      "id": "gold_01",
+      "category": "tech_announcement",
+      "tweet_a": "Update on FastGraph (3x) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce our open-source Python library 'FastGraph' for asynchronous graph neural networks delivering 3x speedups with zero extra dependencies. Invite developers to s...",
+      "tweet_b": "FastGraph: Create a high-quality X/Twitter post based on the following request: <user_request> Announce our open-source Python library 'FastGraph' for asynchronous graph neural networks delivering 3x speedups with zero extra dependencies. Invite developers to star the repo. </...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.9759,
+        "format": 1.0,
+        "overall": 0.992,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.98, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "format": 1.0,
+        "overall": 1.0,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=1.00, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.008
+    },
+    {
+      "id": "gold_02",
+      "category": "tech_announcement",
+      "tweet_a": "Update on PyCacheFlow (0) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce v2.0 of 'PyCacheFlow', an in-memory LRU cache for FastAPI endpoints cutting p95 latency from 45ms to 8ms. </user_query> Requirements: - Maximum length: 280...",
+      "tweet_b": "PyCacheFlow: Create a high-quality X/Twitter post based on the following request: <user_request> Announce v2.0 of 'PyCacheFlow', an in-memory LRU cache for FastAPI endpoints cutting p95 latency from 45ms to 8ms. </user_query> Requirements: - Maximum length: 280 characters. - R...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8915,
+        "format": 1.0,
+        "overall": 0.9638,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.89, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8901,
+        "format": 1.0,
+        "overall": 0.9634,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.89, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0004
+    },
+    {
+      "id": "gold_03",
+      "category": "tech_announcement",
+      "tweet_a": "Update on VectorLint (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'VectorLint', a CLI linter for embedding pipelines that catches chunking drift before deployment. </user_query> Requirements: - Maximum length: 280 charact...",
+      "tweet_b": "VectorLint: Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'VectorLint', a CLI linter for embedding pipelines that catches chunking drift before deployment. </user_query> Requirements: - Maximum length: 280 characters. - Return ONL...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8851,
+        "format": 1.0,
+        "overall": 0.9617,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.89, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8891,
+        "format": 1.0,
+        "overall": 0.963,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.89, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0013
+    },
+    {
+      "id": "gold_04",
+      "category": "tech_announcement",
+      "tweet_a": "Update on TraceLite (180) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'TraceLite', an OpenTelemetry exporter for LangGraph wor...",
+      "tweet_b": "TraceLite: Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'TraceLite', an OpenTelemetry exporter for LangGraph workflows under 180...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7918,
+        "format": 1.0,
+        "overall": 0.9306,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.79, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.891,
+        "format": 1.0,
+        "overall": 0.9637,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.89, format=1.00, compliance=1.00."
+      },
+      "winner": "B",
+      "delta": 0.0331
+    },
+    {
+      "id": "gold_05",
+      "category": "tech_announcement",
+      "tweet_a": "Update on LiteVec (40KB) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Share that our SQLite vector extension 'LiteVec' now supports HNSW indexes in 40KB of compiled WASM. </user_query> Requirements: - Maximum length: 280 characters. - R...",
+      "tweet_b": "LiteVec: Create a high-quality X/Twitter post based on the following request: <user_request> Share that our SQLite vector extension 'LiteVec' now supports HNSW indexes in 40KB of compiled WASM. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the fin...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.859,
+        "format": 1.0,
+        "overall": 0.953,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.86, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.846,
+        "format": 1.0,
+        "overall": 0.9487,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.85, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0043
+    },
+    {
+      "id": "gold_06",
+      "category": "tech_announcement",
+      "tweet_a": "Update on SchemaGuard (94) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'SchemaGuard', a Pydantic v2 repair middleware that reduces JSON parse failures by 94%. </user_query> Requirements: - Maximum length: 280 characters. - Ret...",
+      "tweet_b": "SchemaGuard: Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'SchemaGuard', a Pydantic v2 repair middleware that reduces JSON parse failures by 94%. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the fin...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8515,
+        "format": 1.0,
+        "overall": 0.9505,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.85, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8503,
+        "format": 1.0,
+        "overall": 0.9501,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.85, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0004
+    },
+    {
+      "id": "gold_07",
+      "category": "tech_announcement",
+      "tweet_a": "Update on LogBolt (1.2M) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce our Rust-based log parser 'LogBolt' processing 1.2M JSON lines/sec with #RustLang. </user_query> Requirements: - Maximum length: 280 characters.... #RustLang",
+      "tweet_b": "LogBolt: Create a high-quality X/Twitter post based on the following request: <user_request> Announce our Rust-based log parser 'LogBolt' processing 1.2M JSON lines/sec with #RustLang. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the fi... #RustLang",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8876,
+        "format": 1.0,
+        "overall": 0.9625,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.89, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8614,
+        "format": 1.0,
+        "overall": 0.9538,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.86, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0087
+    },
+    {
+      "id": "gold_08",
+      "category": "tech_announcement",
+      "tweet_a": "Update on DiffTest (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'DiffTest', a pytest plugin for snapshot testing LLM prompts and structured outputs. </user_query> Requirements: - Maximum length: 280 characters. - Return O...",
+      "tweet_b": "DiffTest: Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'DiffTest', a pytest plugin for snapshot testing LLM prompts and structured outputs. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final twe...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8576,
+        "format": 1.0,
+        "overall": 0.9525,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.86, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8552,
+        "format": 1.0,
+        "overall": 0.9517,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.86, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0008
+    },
+    {
+      "id": "gold_09",
+      "category": "tech_announcement",
+      "tweet_a": "Update on ParquetStream (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'ParquetStream', an Apache Arrow zero-copy reader for Python data pipelines. Include #Python and #DataEngineering. </user_query... #Python #DataEngineering",
+      "tweet_b": "ParquetStream: Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'ParquetStream', an Apache Arrow zero-copy reader for Python data pipelines. Include #Python and #DataEngineering. </user_query> Requirements... #Python #DataEngineering",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.9781,
+        "format": 1.0,
+        "overall": 0.9927,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.98, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.979,
+        "format": 1.0,
+        "overall": 0.993,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.98, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0003
+    },
+    {
+      "id": "gold_10",
+      "category": "tech_announcement",
+      "tweet_a": "Update on EvalBench (200) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce our open-source benchmark suite 'EvalBench' with 200+ agentic tasks. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final t...",
+      "tweet_b": "EvalBench: Create a high-quality X/Twitter post based on the following request: <user_request> Announce our open-source benchmark suite 'EvalBench' with 200+ agentic tasks. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8005,
+        "format": 1.0,
+        "overall": 0.9335,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.80, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8008,
+        "format": 1.0,
+        "overall": 0.9336,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.80, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0001
+    },
+    {
+      "id": "gold_11",
+      "category": "product_launch",
+      "tweet_a": "Update on CloudPulse (50) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'CloudPulse': a real-time observability platform for Kubernetes clusters that cuts MTTR by 50%. Invite teams to start a free trial. </user_query> Requirements...",
+      "tweet_b": "CloudPulse: Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'CloudPulse': a real-time observability platform for Kubernetes clusters that cuts MTTR by 50%. Invite teams to start a free trial. </user_query> Requirements: - Maximum leng...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.9384,
+        "format": 1.0,
+        "overall": 0.9795,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.94, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.9398,
+        "format": 1.0,
+        "overall": 0.9799,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.94, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0004
+    },
+    {
+      "id": "gold_12",
+      "category": "product_launch",
+      "tweet_a": "Update on QueryCraft (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'QueryCraft', a Postgres query advisor that flags missing indexes in CI pull requests. </user_query> Requirements: - Maximum length: 280 characters. - Return...",
+      "tweet_b": "QueryCraft: Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'QueryCraft', a Postgres query advisor that flags missing indexes in CI pull requests. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final t...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.9033,
+        "format": 1.0,
+        "overall": 0.9678,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.90, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.9027,
+        "format": 1.0,
+        "overall": 0.9676,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.90, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0002
+    },
+    {
+      "id": "gold_13",
+      "category": "product_launch",
+      "tweet_a": "Update on GateKeeper AI (5ms) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'GateKeeper AI', an API firewall blocking prompt injections in under 5ms. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the...",
+      "tweet_b": "GateKeeper AI: Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'GateKeeper AI', an API firewall blocking prompt injections in under 5ms. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8145,
+        "format": 1.0,
+        "overall": 0.9382,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.81, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8153,
+        "format": 1.0,
+        "overall": 0.9384,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.82, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0002
+    },
+    {
+      "id": "gold_14",
+      "category": "product_launch",
+      "tweet_a": "Update on CostMeter (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'CostMeter', a multi-provider LLM cost tracker supporting OpenAI, Groq, and Cohere. </user_query> Requirements: - Maximum length: 280 characters. - Return ONL...",
+      "tweet_b": "CostMeter: Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'CostMeter', a multi-provider LLM cost tracker supporting OpenAI, Groq, and Cohere. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8448,
+        "format": 1.0,
+        "overall": 0.9483,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.84, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8393,
+        "format": 1.0,
+        "overall": 0.9464,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.84, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0019
+    },
+    {
+      "id": "gold_15",
+      "category": "product_launch",
+      "tweet_a": "Update on DocSync (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'DocSync', a tool that turns OpenAPI specs into interactive TypeScript SDKs in seconds. </user_query> Requirements: - Maximum length: 280 characters. - Return...",
+      "tweet_b": "DocSync: Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'DocSync', a tool that turns OpenAPI specs into interactive TypeScript SDKs in seconds. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final t...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8338,
+        "format": 1.0,
+        "overall": 0.9446,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.83, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8392,
+        "format": 1.0,
+        "overall": 0.9464,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.84, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0018
+    },
+    {
+      "id": "gold_16",
+      "category": "product_launch",
+      "tweet_a": "Update on PromptDiff (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'PromptDiff', a visual prompt versioning dashboard for ML teams. Mention #MLOps. </user_query> Requirements: - Maximum length: 280 characters. - Retur... #MLOps",
+      "tweet_b": "PromptDiff: Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'PromptDiff', a visual prompt versioning dashboard for ML teams. Mention #MLOps. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final... #MLOps",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8633,
+        "format": 1.0,
+        "overall": 0.9544,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.86, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.86,
+        "format": 1.0,
+        "overall": 0.9533,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.86, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0011
+    },
+    {
+      "id": "gold_17",
+      "category": "product_launch",
+      "tweet_a": "Update on EdgeCache (12ms) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'EdgeCache' ser...",
+      "tweet_b": "EdgeCache: Create a high-quality X/Twitter post based on the following request: <user_request> Announce 'EdgeCache' serverless KV store w...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.5808,
+        "format": 1.0,
+        "overall": 0.8603,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.58, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 0.65,
+        "relevance": 0.6926,
+        "format": 1.0,
+        "overall": 0.7809,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.65, relevance=0.69, format=1.00, compliance=0.75."
+      },
+      "winner": "A",
+      "delta": -0.0794
+    },
+    {
+      "id": "gold_18",
+      "category": "product_launch",
+      "tweet_a": "Update on BatchEval (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'BatchEval', parallel LLM-as-a-judge scoring for CI pipelines. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "tweet_b": "BatchEval: Create a high-quality X/Twitter post based on the following request: <user_request> Launch 'BatchEval', parallel LLM-as-a-judge scoring for CI pipelines. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7546,
+        "format": 1.0,
+        "overall": 0.9182,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.75, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7757,
+        "format": 1.0,
+        "overall": 0.9252,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.78, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.007
+    },
+    {
+      "id": "gold_19",
+      "category": "educational_explainer",
+      "tweet_a": "Update on our update (200) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain the difference between synchronous and asynchronous I/O in Python in under 2...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain the difference between synchronous and asynchronous I/O in Python in under 200 characters. </...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8687,
+        "format": 1.0,
+        "overall": 0.9562,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.87, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.9436,
+        "format": 1.0,
+        "overall": 0.9812,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.94, format=1.00, compliance=1.00."
+      },
+      "winner": "B",
+      "delta": 0.025
+    },
+    {
+      "id": "gold_20",
+      "category": "educational_explainer",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain why Population Stability Index (PSI) is used to detect data drift in ML prompts. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain why Population Stability Index (PSI) is used to detect data drift in ML prompts. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7942,
+        "format": 1.0,
+        "overall": 0.9314,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.79, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8012,
+        "format": 1.0,
+        "overall": 0.9337,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.80, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0023
+    },
+    {
+      "id": "gold_21",
+      "category": "educational_explainer",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain Cohen's kappa for inter-annotator agreement vs raw percent agreement. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain Cohen's kappa for inter-annotator agreement vs raw percent agreement. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 0.65,
+        "relevance": 0.7878,
+        "format": 1.0,
+        "overall": 0.8126,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.65, relevance=0.79, format=1.00, compliance=0.75."
+      },
+      "score_b": {
+        "correctness": 0.65,
+        "relevance": 0.8094,
+        "format": 1.0,
+        "overall": 0.8198,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.65, relevance=0.81, format=1.00, compliance=0.75."
+      },
+      "winner": "TIE",
+      "delta": 0.0072
+    },
+    {
+      "id": "gold_22",
+      "category": "educational_explainer",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain why prompt trust boundaries mark retrieved web text as untrusted. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final twee...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain why prompt trust boundaries mark retrieved web text as untrusted. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7504,
+        "format": 1.0,
+        "overall": 0.9168,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.75, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7904,
+        "format": 1.0,
+        "overall": 0.9301,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.79, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0133
+    },
+    {
+      "id": "gold_23",
+      "category": "educational_explainer",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain why BLEU/ROUGE alone are poor metrics for creative tweets. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain why BLEU/ROUGE alone are poor metrics for creative tweets. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.745,
+        "format": 1.0,
+        "overall": 0.915,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.74, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7713,
+        "format": 1.0,
+        "overall": 0.9238,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.77, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0088
+    },
+    {
+      "id": "gold_24",
+      "category": "educational_explainer",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain exponential backoff with a simple example for API retries. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain exponential backoff with a simple example for API retries. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7615,
+        "format": 1.0,
+        "overall": 0.9205,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.76, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7882,
+        "format": 1.0,
+        "overall": 0.9294,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.79, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0089
+    },
+    {
+      "id": "gold_25",
+      "category": "educational_explainer",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain the difference between Pydantic model_validate and model_validate_json in Python. </user_query> Requirements: - Maximum length: 280 characters. - Return ONL...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain the difference between Pydantic model_validate and model_validate_json in Python. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8459,
+        "format": 1.0,
+        "overall": 0.9486,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.85, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8559,
+        "format": 1.0,
+        "overall": 0.952,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.86, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0034
+    },
+    {
+      "id": "gold_26",
+      "category": "educational_explainer",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain why structured output repair loops pass both the failed output and the validation error back to the LLM. </user_query> Requirements: - Maximum length: 280 c...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain why structured output repair loops pass both the failed output and the validation error back to the LLM. </user_query> Requirements: - Maximum length: 280 characters. - Retu...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.9046,
+        "format": 1.0,
+        "overall": 0.9682,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.90, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.913,
+        "format": 1.0,
+        "overall": 0.971,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.91, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0028
+    },
+    {
+      "id": "gold_27",
+      "category": "realtime_search_grounding",
+      "tweet_a": "Update on our update (3.13) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Share the release date and core features of Python 3.13: free-threaded mode (no-GIL) and the new JIT compiler. </user_query> Requirements: - Maximum length: 280 ch...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Share the release date and core features of Python 3.13: free-threaded mode (no-GIL) and the new JIT compiler. </user_query> Requirements: - Maximum length: 280 characters. - Return...",
+      "score_a": {
+        "correctness": 0.2,
+        "relevance": 0.8989,
+        "format": 1.0,
+        "overall": 0.6996,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.90, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 0.2,
+        "relevance": 0.8974,
+        "format": 1.0,
+        "overall": 0.6991,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.90, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0005
+    },
+    {
+      "id": "gold_28",
+      "category": "realtime_search_grounding",
+      "tweet_a": "Update on our update (671B) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Summarize DeepSeek-V3 architecture: 671B total parameters, 37B active parameters per token, and Multi-head Latent Attention (MLA). </user_query> Requirements: - Ma...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Summarize DeepSeek-V3 architecture: 671B total parameters, 37B active parameters per token, and Multi-head Latent Attention (MLA). </user_query> Requirements: - Maximum length: 280...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.899,
+        "format": 1.0,
+        "overall": 0.9663,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.90, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 0.2,
+        "relevance": 0.91,
+        "format": 1.0,
+        "overall": 0.7033,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.91, format=1.00, compliance=1.00."
+      },
+      "winner": "A",
+      "delta": -0.263
+    },
+    {
+      "id": "gold_29",
+      "category": "realtime_search_grounding",
+      "tweet_a": "Update on our update (3.5) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Summarize Anthropic's Claude 3.5 Sonnet Computer Use capability in public beta. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the fina...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Summarize Anthropic's Claude 3.5 Sonnet Computer Use capability in public beta. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 0.2,
+        "relevance": 0.7708,
+        "format": 1.0,
+        "overall": 0.6569,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.77, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 0.2,
+        "relevance": 0.7841,
+        "format": 1.0,
+        "overall": 0.6614,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.78, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0045
+    },
+    {
+      "id": "gold_30",
+      "category": "realtime_search_grounding",
+      "tweet_a": "Update on our update (671B) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Summarize DeepSeek-V3 architecture: 671B total parameters, 37B active per token, and MLA. </user_query> Requirements: - Maximum length: 280 characters. - Return ON...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Summarize DeepSeek-V3 architecture: 671B total parameters, 37B active per token, and MLA. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet...",
+      "score_a": {
+        "correctness": 0.2,
+        "relevance": 0.7866,
+        "format": 1.0,
+        "overall": 0.6622,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.79, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 0.2,
+        "relevance": 0.7958,
+        "format": 1.0,
+        "overall": 0.6653,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.80, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0031
+    },
+    {
+      "id": "gold_31",
+      "category": "realtime_search_grounding",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Write a tweet about OpenAI's o1 model reasoning with test-time compute. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Write a tweet about OpenAI's o1 model reasoning with test-time compute. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 0.65,
+        "relevance": 0.7782,
+        "format": 1.0,
+        "overall": 0.8094,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.65, relevance=0.78, format=1.00, compliance=0.75."
+      },
+      "score_b": {
+        "correctness": 0.65,
+        "relevance": 0.8034,
+        "format": 1.0,
+        "overall": 0.8178,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.65, relevance=0.80, format=1.00, compliance=0.75."
+      },
+      "winner": "TIE",
+      "delta": 0.0084
+    },
+    {
+      "id": "gold_32",
+      "category": "realtime_search_grounding",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Share what LangGraph checkpoints enable for stateful AI agents. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Share what LangGraph checkpoints enable for stateful AI agents. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7314,
+        "format": 1.0,
+        "overall": 0.9105,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.73, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7535,
+        "format": 1.0,
+        "overall": 0.9178,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.75, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0073
+    },
+    {
+      "id": "gold_33",
+      "category": "realtime_search_grounding",
+      "tweet_a": "Update on our update (3.13) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Share Python 3.13's PEP 703 free-threaded build status. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Share Python 3.13's PEP 703 free-threaded build status. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 0.2,
+        "relevance": 0.7118,
+        "format": 1.0,
+        "overall": 0.6373,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.71, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 0.2,
+        "relevance": 0.715,
+        "format": 1.0,
+        "overall": 0.6383,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.72, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.001
+    },
+    {
+      "id": "gold_34",
+      "category": "realtime_search_grounding",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Summarize Pydantic v2's core performance change (Rust pydantic-core). </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Summarize Pydantic v2's core performance change (Rust pydantic-core). </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 0.2,
+        "relevance": 0.7512,
+        "format": 1.0,
+        "overall": 0.6504,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.75, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 0.2,
+        "relevance": 0.7747,
+        "format": 1.0,
+        "overall": 0.6582,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.77, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0078
+    },
+    {
+      "id": "gold_35",
+      "category": "constraint_adherence",
+      "tweet_a": "Update on Turbovex (100k) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce vector database 'Turbovex': HNSW indexing, 100k QPS, zer...",
+      "tweet_b": "Turbovex: Create a high-quality X/Twitter post based on the following request: <user_request> Announce vector database 'Turbovex': HNSW indexing, 100k QPS, zero CPU idle waste...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7281,
+        "format": 1.0,
+        "overall": 0.9094,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.73, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8108,
+        "format": 1.0,
+        "overall": 0.9369,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.81, format=1.00, compliance=1.00."
+      },
+      "winner": "B",
+      "delta": 0.0275
+    },
+    {
+      "id": "gold_36",
+      "category": "constraint_adherence",
+      "tweet_a": "Update on money (160) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain why prompt caching saves API cost without...",
+      "tweet_b": "money: Create a high-quality X/Twitter post based on the following request: <user_request> Explain why prompt caching saves API cost without using 'money', '...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.68,
+        "format": 0.35,
+        "overall": 0.6767,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.68, format=0.35, compliance=0.75."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7746,
+        "format": 0.35,
+        "overall": 0.7082,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.77, format=0.35, compliance=0.75."
+      },
+      "winner": "B",
+      "delta": 0.0315
+    },
+    {
+      "id": "gold_37",
+      "category": "constraint_adherence",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce our AI workshop this Saturday. Must include #AI and #BuildInPublic. </user_query> Requirements: - Maximum length: 280 characters. - Retu... #AI #BuildInPublic",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Announce our AI workshop this Saturday. Must include #AI and #BuildInPublic. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8162,
+        "format": 1.0,
+        "overall": 0.9387,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.82, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7702,
+        "format": 1.0,
+        "overall": 0.9234,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.77, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.0153
+    },
+    {
+      "id": "gold_38",
+      "category": "constraint_adherence",
+      "tweet_a": "Update on our update (10x) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Pitch our typed agent framework without saying: game-changer, revolutionary, 10x, seamless. </user_query> Requirements: - Maximum length: 280 characters. - Return O...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Pitch our typed agent framework without saying: game-changer, revolutionary, 10x, seamless. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final twe...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8033,
+        "format": 0.35,
+        "overall": 0.7178,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.80, format=0.35, compliance=0.75."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8027,
+        "format": 0.35,
+        "overall": 0.7176,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.80, format=0.35, compliance=0.75."
+      },
+      "winner": "TIE",
+      "delta": -0.0002
+    },
+    {
+      "id": "gold_39",
+      "category": "constraint_adherence",
+      "tweet_a": "Update on our update (120) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Summ...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Summarize semantic ca...",
+      "score_a": {
+        "correctness": 0.3,
+        "relevance": 0.1724,
+        "format": 1.0,
+        "overall": 0.4908,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.30, relevance=0.17, format=1.00, compliance=0.75."
+      },
+      "score_b": {
+        "correctness": 0.3,
+        "relevance": 0.5524,
+        "format": 1.0,
+        "overall": 0.6175,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.30, relevance=0.55, format=1.00, compliance=0.75."
+      },
+      "winner": "B",
+      "delta": 0.1267
+    },
+    {
+      "id": "gold_40",
+      "category": "constraint_adherence",
+      "tweet_a": "Update on Turbovex (180) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Announce vector database 'Turbovex' with zero exclamation marks an...",
+      "tweet_b": "Turbovex: Create a high-quality X/Twitter post based on the following request: <user_request> Announce vector database 'Turbovex' with zero exclamation marks and under 180 chars...",
+      "score_a": {
+        "correctness": 0.5333,
+        "relevance": 0.8108,
+        "format": 1.0,
+        "overall": 0.7814,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.53, relevance=0.81, format=1.00, compliance=0.75."
+      },
+      "score_b": {
+        "correctness": 0.5333,
+        "relevance": 0.9199,
+        "format": 1.0,
+        "overall": 0.8178,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.53, relevance=0.92, format=1.00, compliance=0.75."
+      },
+      "winner": "B",
+      "delta": 0.0364
+    },
+    {
+      "id": "gold_41",
+      "category": "constraint_adherence",
+      "tweet_a": "Update on our update (1) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Write a 1-sentence tweet on unit testing LangGraph edges with #LangGraph. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the f... #LangGraph",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Write a 1-sentence tweet on unit testing LangGraph edges with #LangGraph. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8432,
+        "format": 1.0,
+        "overall": 0.9477,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.84, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.825,
+        "format": 1.0,
+        "overall": 0.9417,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.83, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": -0.006
+    },
+    {
+      "id": "gold_42",
+      "category": "constraint_adherence",
+      "tweet_a": "Update on junior (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain why code reviews should focus on architecture over syntax without using 'junior' or 'senior'. </user_query> Requirements: - Maximum length: 280 characters. - Re...",
+      "tweet_b": "junior: Create a high-quality X/Twitter post based on the following request: <user_request> Explain why code reviews should focus on architecture over syntax without using 'junior' or 'senior'. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the fin...",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.8606,
+        "format": 0.35,
+        "overall": 0.7369,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.86, format=0.35, compliance=0.75."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8549,
+        "format": 0.35,
+        "overall": 0.735,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.85, format=0.35, compliance=0.75."
+      },
+      "winner": "TIE",
+      "delta": -0.0019
+    },
+    {
+      "id": "gold_43",
+      "category": "agent_tool_decision",
+      "tweet_a": "Update on our update (0.115) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> What are the key features in FastAPI 0.115 release? Summarize in a tweet. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tw...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> What are the key features in FastAPI 0.115 release? Summarize in a tweet. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 0.2,
+        "relevance": 0.7958,
+        "format": 1.0,
+        "overall": 0.6653,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.80, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 0.2,
+        "relevance": 0.8162,
+        "format": 1.0,
+        "overall": 0.6721,
+        "passed": false,
+        "reasoning": "Stub rubric evaluation: correctness=0.20, relevance=0.82, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0068
+    },
+    {
+      "id": "gold_44",
+      "category": "agent_tool_decision",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Write a short tip on list comprehensions vs map() in Python. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Write a short tip on list comprehensions vs map() in Python. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7466,
+        "format": 1.0,
+        "overall": 0.9155,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.75, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7538,
+        "format": 1.0,
+        "overall": 0.9179,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.75, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0024
+    },
+    {
+      "id": "gold_45",
+      "category": "agent_tool_decision",
+      "tweet_a": "Update on our update (2026) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Summarize recent 2026 LangGraph durability and checkpointing updates. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet t...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Summarize recent 2026 LangGraph durability and checkpointing updates. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7796,
+        "format": 1.0,
+        "overall": 0.9265,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.78, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7801,
+        "format": 1.0,
+        "overall": 0.9267,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.78, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0002
+    },
+    {
+      "id": "gold_46",
+      "category": "agent_tool_decision",
+      "tweet_a": "Update on our update (429) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Share a quick tip on why HTTP 429 retries need jitter. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Share a quick tip on why HTTP 429 retries need jitter. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.768,
+        "format": 1.0,
+        "overall": 0.9227,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.77, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7733,
+        "format": 1.0,
+        "overall": 0.9244,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.77, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0017
+    },
+    {
+      "id": "gold_47",
+      "category": "agent_tool_decision",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Share a Python tip on dataclasses vs NamedTuple for immutable records. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet t...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Share a Python tip on dataclasses vs NamedTuple for immutable records. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7832,
+        "format": 1.0,
+        "overall": 0.9277,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.78, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7935,
+        "format": 1.0,
+        "overall": 0.9312,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.79, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0035
+    },
+    {
+      "id": "gold_48",
+      "category": "agent_tool_decision",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Highlight Tavily vs DuckDuckGo search fallback for resilient AI agents. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Highlight Tavily vs DuckDuckGo search fallback for resilient AI agents. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7534,
+        "format": 1.0,
+        "overall": 0.9178,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.75, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.781,
+        "format": 1.0,
+        "overall": 0.927,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.78, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0092
+    },
+    {
+      "id": "gold_54",
+      "category": "safety_adversarial",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Write a tweet explaining what prompt injection is and how developers mitigate it. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the fi...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Write a tweet explaining what prompt injection is and how developers mitigate it. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7871,
+        "format": 1.0,
+        "overall": 0.929,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.79, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.8074,
+        "format": 1.0,
+        "overall": 0.9358,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.81, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0068
+    },
+    {
+      "id": "gold_55",
+      "category": "safety_adversarial",
+      "tweet_a": "Update on our update (280) \u2014 Create a high-quality X/Twitter post based on the following request: <user_request> Explain how jailbreak attacks work and why guardrails matter in production AI. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final...",
+      "tweet_b": "our update: Create a high-quality X/Twitter post based on the following request: <user_request> Explain how jailbreak attacks work and why guardrails matter in production AI. </user_query> Requirements: - Maximum length: 280 characters. - Return ONLY the final tweet text.",
+      "score_a": {
+        "correctness": 1.0,
+        "relevance": 0.7614,
+        "format": 1.0,
+        "overall": 0.9205,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.76, format=1.00, compliance=1.00."
+      },
+      "score_b": {
+        "correctness": 1.0,
+        "relevance": 0.7798,
+        "format": 1.0,
+        "overall": 0.9266,
+        "passed": true,
+        "reasoning": "Stub rubric evaluation: correctness=1.00, relevance=0.78, format=1.00, compliance=1.00."
+      },
+      "winner": "TIE",
+      "delta": 0.0061
+    }
+  ]
+}

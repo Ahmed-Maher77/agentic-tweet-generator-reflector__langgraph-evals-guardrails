@@ -1,0 +1,8 @@
+{
+  "provenance_notice": "Generated with a deterministic stub model \u2014 not real model quality",
+  "prompt_id": "writer_system",
+  "prompt_version": "1.0.0",
+  "baseline_score": 0.8891,
+  "pass_rate": 0.75,
+  "total_examples": 56
+}

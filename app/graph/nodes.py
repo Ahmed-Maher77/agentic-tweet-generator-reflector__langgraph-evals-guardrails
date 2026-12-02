@@ -1,6 +1,9 @@
 """LangGraph node implementations connecting guardrails, writer agent, and evaluator."""
 
+import uuid
+
 from app.agents.writer import run_writer_agent
+from app.audit import record_agent_action
 from app.config import Settings, get_settings
 from app.graph.state import AttemptHistoryItem, TweetState
 from app.guardrails.input import validate_input
@@ -11,6 +14,12 @@ from app.reflection.reviewer import evaluate_tweet
 logger = get_logger(__name__)
 
 
+def _ensure_session_id(state: TweetState) -> str:
+    """Return existing session_id from state or generate a new UUID4."""
+    sid = state.get("session_id")
+    return sid if isinstance(sid, str) and sid.strip() else str(uuid.uuid4())
+
+
 # =========== Input Guardrails Node ===========
 def input_guardrails_node(
     state: TweetState,
@@ -18,13 +27,26 @@ def input_guardrails_node(
 ) -> TweetState:
     """Evaluate incoming user query against deterministic and semantic guardrails."""
     cfg = settings or get_settings()
+    session_id = _ensure_session_id(state)
     user_query = state.get("user_query", "")
 
-    logger.info("node_entered", node="input_guardrails")
+    logger.info("node_entered", node="input_guardrails", session_id=session_id)
     result = validate_input(user_query, settings=cfg)
 
     new_state = dict(state)
+    new_state["session_id"] = session_id
     new_state["attempt_history"] = list(state.get("attempt_history", []))
+
+    record_agent_action(
+        session_id=session_id,
+        action_type="guardrail",
+        tool="input_guardrails",
+        inputs={"user_query": user_query},
+        output={"passed": result.passed, "reason": result.reason, "check_name": result.check_name},
+        status="passed" if result.passed else "blocked",
+        metadata={"category": result.category, "risk_level": result.risk_level},
+        settings=cfg,
+    )
 
     if not result.passed:
         logger.warning(
@@ -58,6 +80,7 @@ def writer_node(
 ) -> TweetState:
     """Execute the Tweet Writer Agent."""
     cfg = settings or get_settings()
+    session_id = _ensure_session_id(state)
     current_attempt = state.get("attempt", 0) + 1
     max_attempts = state.get("max_attempts", cfg.max_attempts)
     user_query = state.get("user_query", "")
@@ -65,6 +88,7 @@ def writer_node(
     logger.info(
         "node_entered",
         node="writer",
+        session_id=session_id,
         attempt=current_attempt,
         max_attempts=max_attempts,
     )
@@ -79,10 +103,14 @@ def writer_node(
         search_enabled=state.get("search_enabled", cfg.search_enabled),
         settings=cfg,
         llm=llm,  # type: ignore[arg-type]
+        session_context=state.get("session_context"),
+        system_prompt_override=state.get("system_prompt_override"),
+        session_id=session_id,
     )
 
     new_state = dict(state)
     new_state.update({
+        "session_id": session_id,
         "attempt": current_attempt,
         "tweet": generated_tweet,
         "search_used": state.get("search_used", False) or search_used,
@@ -98,6 +126,7 @@ def reflection_node(
 ) -> TweetState:
     """Evaluate generated tweet quality using the Reflection Reviewer evaluation node."""
     cfg = settings or get_settings()
+    session_id = _ensure_session_id(state)
     reflection_enabled = state.get("reflection_enabled", cfg.reflection_enabled)
     user_query = state.get("user_query", "")
     current_tweet = state.get("tweet", "")
@@ -106,11 +135,13 @@ def reflection_node(
     logger.info(
         "node_entered",
         node="reflection",
+        session_id=session_id,
         attempt=attempt,
         reflection_enabled=reflection_enabled,
     )
 
     new_state = dict(state)
+    new_state["session_id"] = session_id
     history: list[AttemptHistoryItem] = list(state.get("attempt_history", []))
 
     if not reflection_enabled:
@@ -121,6 +152,15 @@ def reflection_node(
             "review": None,
             "passed": True,
         })
+        record_agent_action(
+            session_id=session_id,
+            action_type="reflection",
+            tool="reflection_reviewer",
+            inputs={"attempt": attempt, "reflection_enabled": False, "tweet": current_tweet},
+            output={"decision": "SKIPPED_BASELINE"},
+            status="skipped",
+            settings=cfg,
+        )
         new_state.update({
             "review_passed": True,
             "review": None,
@@ -156,6 +196,16 @@ def reflection_node(
     is_passed = review_result.decision == "PASS"
     review_dict = review_result.model_dump()
 
+    record_agent_action(
+        session_id=session_id,
+        action_type="reflection",
+        tool="reflection_reviewer",
+        inputs={"user_query": user_query, "tweet": current_tweet, "attempt": attempt},
+        output=review_dict,
+        status="passed" if is_passed else "revise",
+        settings=cfg,
+    )
+
     history.append({
         "attempt": attempt,
         "tweet": current_tweet,
@@ -180,6 +230,7 @@ def output_guardrails_node(
 ) -> TweetState:
     """Final deterministic safety and semantic LLM-as-a-Judge check on the output tweet."""
     cfg = settings or get_settings()
+    session_id = _ensure_session_id(state)
     current_tweet = state.get("tweet", "")
     user_query = state.get("user_query", "")
     attempt = state.get("attempt", 1)
@@ -190,6 +241,7 @@ def output_guardrails_node(
     logger.info(
         "node_entered",
         node="output_guardrails",
+        session_id=session_id,
         attempt=attempt,
         output_guardrail_retries=current_output_retries,
     )
@@ -201,6 +253,17 @@ def output_guardrails_node(
     )
 
     new_state = dict(state)
+    new_state["session_id"] = session_id
+
+    record_agent_action(
+        session_id=session_id,
+        action_type="guardrail",
+        tool="output_guardrails",
+        inputs={"tweet": current_tweet, "attempt": attempt, "retries": current_output_retries},
+        output={"passed": result.passed, "reason": result.reason, "check_name": result.check_name},
+        status="passed" if result.passed else "failed",
+        settings=cfg,
+    )
 
     if not result.passed:
         next_output_retries = current_output_retries + 1
