@@ -1,0 +1,78 @@
+name: CI Evals & Behavioral Tests
+
+on:
+  push:
+    branches: [main, "feat/*"]
+  pull_request:
+
+jobs:
+  lint-typecheck-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Set up Python 3.12 and sync dependencies
+        run: uv sync --all-extras --python 3.12
+      - name: Ruff lint
+        run: uv run ruff check app tests evals scripts
+      - name: Mypy typecheck
+        run: uv run mypy app --python-version 3.12
+      - name: Run unit and integration test suite
+        run: |
+          mkdir -p artifacts
+          uv run pytest tests/ -v --junitxml=artifacts/unit-junit.xml
+      - name: Upload unit test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report
+          path: artifacts/unit-junit.xml
+
+  behavioral-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Set up Python 3.12 and sync dependencies
+        run: uv sync --all-extras --python 3.12
+      - name: Run behavioral test suite
+        run: |
+          mkdir -p artifacts
+          uv run pytest tests/test_behavioral.py -v --junitxml=artifacts/behavioral-junit.xml
+      - name: Generate behavioral summary report
+        run: uv run python scripts/run_behavioral_suite.py --stub --output-dir artifacts
+      - name: Upload behavioral test report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: behavioral-test-report
+          path: |
+            artifacts/behavioral-junit.xml
+            artifacts/behavioral-report-stub.md
+            artifacts/behavioral-report-stub.json
+
+  eval-regression-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Set up Python 3.12 and sync dependencies
+        run: uv sync --all-extras --python 3.12
+      - name: Verify dataset checksum manifest
+        run: uv run python -m evals.dataset_versioning --verify
+      - name: Run batch eval threshold gate
+        run: |
+          mkdir -p artifacts
+          uv run python scripts/run_batch_eval.py --stub --output-dir artifacts
+      - name: Run prompt regression merge gate
+        run: uv run python scripts/run_regression.py --stub --max-drop-pct 5.0 --output-dir artifacts
+      - name: Run judge drift check
+        run: uv run python scripts/run_judge_drift.py --stub --output-dir artifacts
+      - name: Run query drift check (PSI & KS)
+        run: uv run python scripts/run_drift_check.py --output-dir artifacts
+      - name: Upload eval gate report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-gate-reports
+          path: artifacts/*
